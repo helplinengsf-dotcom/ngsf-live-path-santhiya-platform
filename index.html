@@ -26,6 +26,31 @@ section{padding:72px 20px}.wrap{max-width:1160px;margin:auto}.section-head{text-
 footer{background:#030e29;color:#dce4f4;text-align:center;padding:30px 16px;border-top:2px solid var(--gold)}footer strong{color:var(--gold)}footer p{margin:6px}footer a{color:#f4d986;text-decoration:none}footer a:hover{text-decoration:underline}.footer-links{margin:13px 0;display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap}
 @media(max-width:820px){.topbar{padding:9px 15px}.brand img{width:48px;height:48px}.menu-toggle{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#06163c;border-bottom:1px solid var(--gold);padding:14px 18px 18px;flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:10px 4px;border-bottom:1px solid #ffffff16}.hero{min-height:550px;padding:58px 18px 70px}section{padding:56px 17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Floating contact and help buttons */
+.contact-fab-stack{position:fixed;right:20px;bottom:22px;z-index:1000;display:flex;flex-direction:column;gap:11px;align-items:flex-end}
+.contact-fab{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;text-decoration:none;border:2px solid #e4bd59;box-shadow:0 7px 22px #020b20a8;color:#fff;font-size:24px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.contact-fab:hover{transform:translateY(-3px);box-shadow:0 11px 26px #020b20bb}
+.contact-fab.sms{background:linear-gradient(145deg,#24569b,#0b2b70)}
+.contact-fab.whatsapp{background:linear-gradient(145deg,#20b968,#087a45)}
+.contact-fab.chat{background:linear-gradient(145deg,#f3d47e,#c99a32);color:#071b49}
+.contact-fab-label{position:absolute;right:64px;white-space:nowrap;background:#06163c;color:#fff;border:1px solid #e4bd59;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s}
+.contact-fab-wrap{position:relative}
+.contact-fab-wrap:hover .contact-fab-label,.contact-fab:focus-visible+.contact-fab-label{opacity:1}
+.santhiya-chat-panel{position:fixed;right:20px;bottom:222px;width:min(350px,calc(100vw - 32px));height:430px;max-height:calc(100dvh - 260px);z-index:1001;background:#fffdf7;border:1px solid #d8b65b;border-radius:18px;box-shadow:0 18px 55px #020b2070;display:none;overflow:hidden;flex-direction:column}
+.santhiya-chat-panel.open{display:flex}
+.santhiya-chat-head{background:linear-gradient(135deg,#06163c,#16458d);color:#f8e5a4;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;font-weight:800}
+.santhiya-chat-head small{display:block;color:#fff;font-weight:500;font-size:11px}
+.santhiya-chat-close{border:1px solid #e4bd59;border-radius:50%;width:30px;height:30px;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.santhiya-chat-messages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;background:#fffaf0}
+.santhiya-chat-msg{max-width:88%;padding:9px 12px;border-radius:13px;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.santhiya-chat-msg.bot{align-self:flex-start;background:#f0e7d2;color:#142344;border:1px solid #e5d3a5}
+.santhiya-chat-msg.user{align-self:flex-end;background:#0b2b70;color:#fff}
+.santhiya-chat-form{display:flex;gap:7px;padding:10px;border-top:1px solid #eadbb8;background:#fff}
+.santhiya-chat-form input{min-width:0;flex:1;border:1px solid #d8c38e;border-radius:20px;padding:10px 12px;font:inherit;font-size:13px;outline-color:#16458d}
+.santhiya-chat-form button{border:0;border-radius:20px;background:#0b2b70;color:#f8e5a4;padding:0 15px;font-weight:800;cursor:pointer}
+@media(max-width:600px){.contact-fab-stack{right:13px;bottom:14px;gap:9px}.contact-fab{width:49px;height:49px;font-size:22px}.santhiya-chat-panel{right:10px;bottom:184px;width:calc(100vw - 20px);height:min(430px,calc(100dvh - 210px))}}
+
 </style>
 <!-- Live Path premium theme refresh: 2026-12-11 --></head>
 <body>
@@ -47,6 +72,26 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:30px 16px;bord
 <a class="card step" href="progress-certificate.html" style="text-decoration:none;color:inherit"><span class="number">3</span><div><h3>ਪ੍ਰਗਤੀ ਅਤੇ ਸਰਟੀਫਿਕੇਟ</h3><p>ਮੁਲਾਂਕਣ ਤੋਂ ਬਾਅਦ ਪ੍ਰਗਤੀ ਰਿਪੋਰਟ ਅਤੇ ਯੋਗਤਾ ਅਨੁਸਾਰ ਸਰਟੀਫਿਕੇਟ।</p></div></a></div></div></section>
 <section class="contact" id="contact"><div class="wrap"><div class="contact-panel"><h2>Live Path Santhiya ਨਾਲ ਜੁੜੋ</h2><p>ਦਾਖ਼ਲੇ, ਕਲਾਸਾਂ ਜਾਂ ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਸੰਪਰਕ ਕਰੋ।</p><p><strong>New Granthi Singh Federation International</strong><br>Regd CIN: U85300PB2022NPL056363<br>Registered Office: Plot No. 01, Sheranwala, Near Petrol Pump, Sri Muktsar Sahib, Punjab (India) 152114</p><p><a class="btn btn-outline" href="tel:+917087993724">Call: +91 70879-93724</a> <a class="btn btn-outline" href="https://wa.me/917597384624">WhatsApp: +91 75973-84624</a></p><p><a class="btn btn-outline" href="mailto:helpline.ngsf@gmail.com">Email: helpline.ngsf@gmail.com</a> <a class="btn btn-outline" href="https://maps.app.goo.gl/kks12XgECSoAiUFY6?g_st=ac" target="_blank" rel="noopener">Office Location</a></p></div></div></section>
 </main>
+
+<div class="contact-fab-stack" aria-label="ਸੰਪਰਕ ਸਹੂਲਤਾਂ">
+  <div class="contact-fab-wrap"><a class="contact-fab sms" href="sms:+917597384624" aria-label="SMS Message" title="SMS Message">✉</a><span class="contact-fab-label">Message</span></div>
+  <div class="contact-fab-wrap"><a class="contact-fab whatsapp" href="https://wa.me/917597384624?text=ਵਾਹਿਗੁਰੂ%20ਜੀ%2C%20ਮੈਨੂੰ%20Live%20Path%20Santhiya%20ਬਾਰੇ%20ਜਾਣਕਾਰੀ%20ਚਾਹੀਦੀ%20ਹੈ।" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">☏</a><span class="contact-fab-label">WhatsApp</span></div>
+  <div class="contact-fab-wrap"><button class="contact-fab chat" id="santhiyaChatToggle" type="button" aria-label="Chat Assistant ਖੋਲ੍ਹੋ" aria-expanded="false" title="Chat Assistant">✦</button><span class="contact-fab-label">Chat Assistant</span></div>
+</div>
+<section class="santhiya-chat-panel" id="santhiyaChatPanel" role="dialog" aria-label="Live Path Santhiya Chat Assistant" aria-modal="false">
+  <div class="santhiya-chat-head"><div>Live Path Santhiya<small>ਸੰਥਿਆ ਅਤੇ ਕੋਰਸ ਸਹਾਇਤਾ</small></div><button class="santhiya-chat-close" id="santhiyaChatClose" type="button" aria-label="ਚੈਟ ਬੰਦ ਕਰੋ">×</button></div>
+  <div class="santhiya-chat-messages" id="santhiyaChatMessages" aria-live="polite"><div class="santhiya-chat-msg bot">ਵਾਹਿਗੁਰੂ ਜੀ 🙏 Live Path Santhiya ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ। ਤੁਸੀਂ ਗੁਰਬਾਣੀ ਸੰਥਿਆ, ਕੋਰਸ, ਕਲਾਸਾਂ, ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਜਾਂ ਇਮਤਿਹਾਨ ਬਾਰੇ ਪੁੱਛ ਸਕਦੇ ਹੋ।</div></div>
+  <form class="santhiya-chat-form" id="santhiyaChatForm"><input id="santhiyaChatInput" type="text" placeholder="ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ..." autocomplete="off" aria-label="ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ"><button type="submit">ਭੇਜੋ</button></form>
+</section>
+
 <footer><strong>ੴ Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><p>Supported by <strong>New Granthi Singh Federation International</strong></p><p>Regd CIN: U85300PB2022NPL056363 · Section 8 Act 2013 Non-Profit Organization (NGO)</p><p>Plot No. 01, Sheranwala, Near Petrol Pump, Sri Muktsar Sahib, Punjab (India) 152114</p><p>Call: +91 70879-93724 · WhatsApp: +91 75973-84624 · Email: helpline.ngsf@gmail.com</p><p><a href="https://maps.app.goo.gl/kks12XgECSoAiUFY6?g_st=ac" target="_blank" rel="noopener">Open Office Location</a></p><div class="footer-links"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a></div><p>© <span id="year"></span> Live Path Santhiya. All Rights Reserved.</p><p class="site-credit"><a href="https://newgranthisinghfederation.in/index.html" target="_blank" rel="noopener noreferrer">Website Design By New Granthi Singh Federation</a></p></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();const menu=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));</script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();const menu=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
+const chatToggle=document.getElementById("santhiyaChatToggle"),chatPanel=document.getElementById("santhiyaChatPanel"),chatClose=document.getElementById("santhiyaChatClose"),chatForm=document.getElementById("santhiyaChatForm"),chatInput=document.getElementById("santhiyaChatInput"),chatMessages=document.getElementById("santhiyaChatMessages");
+function addChatMessage(text,who){const el=document.createElement("div");el.className="santhiya-chat-msg "+who;el.textContent=text;chatMessages.appendChild(el);chatMessages.scrollTop=chatMessages.scrollHeight}
+function getSanthiyaReply(q){const s=q.toLowerCase();if(/(ਸੰਥਿਆ|santhiya|ਉਚਾਰਨ|ucharan|gurbani)/i.test(s))return "ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਵਿੱਚ ਲਗਾਂ-ਮਾਤਰਾਂ, ਸ਼ਬਦ-ਜੋੜ ਅਤੇ ਸ਼ੁੱਧ ਉਚਾਰਨ ਦਾ ਅਭਿਆਸ ਸ਼ਾਮਲ ਹੈ। ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ WhatsApp +91 7597384624 ਤੇ ਸੁਨੇਹਾ ਭੇਜੋ।";if(/(ਕੋਰਸ|course|ਸਿੱਖਿਆ|ਪੜ੍ਹਾਈ)/i.test(s))return "ਪਲੇਟਫਾਰਮ ਉੱਤੇ ਗੁਰਬਾਣੀ ਸੰਥਿਆ, ਗੁਰਮਤਿ ਗਿਆਨ, ਆਡੀਓ ਅਭਿਆਸ ਅਤੇ ਮੁਲਾਂਕਣ ਦੇ ਵਿਸ਼ੇ ਦਿੱਤੇ ਹਨ। ਕੋਰਸ ਦਾਖ਼ਲੇ ਦੀ ਤਾਜ਼ਾ ਜਾਣਕਾਰੀ ਲਈ WhatsApp +91 7597384624 ਤੇ ਸੰਪਰਕ ਕਰੋ।";if(/(ਕਲਾਸ|class|ਸਮਾਂ|time)/i.test(s))return "ਕਲਾਸਾਂ ਦੀ ਸਮਾਂ-ਸਾਰਣੀ ਬਾਰੇ ਜਾਣਕਾਰੀ ਹਾਲੇ ਵੈੱਬਸਾਈਟ ਉੱਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ ਕੀਤੀ ਗਈ। ਕਿਰਪਾ ਕਰਕੇ WhatsApp +91 7597384624 ਤੇ ਪੁੱਛੋ।";if(/(ਰਜਿਸਟਰ|ਦਾਖ਼ਲਾ|admission|registration)/i.test(s))return "ਵਿਦਿਆਰਥੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਪੇਜ ਵੈੱਬਸਾਈਟ ਦੇ ਆਨਲਾਈਨ ਸਿੱਖਿਆ ਭਾਗ ਵਿੱਚ ਹੈ। ਦਾਖ਼ਲੇ ਦੀ ਪੁਸ਼ਟੀ ਲਈ WhatsApp +91 7597384624 ਤੇ ਸੰਪਰਕ ਕਰੋ।";if(/(ਇਮਤਿਹਾਨ|exam|ਸਰਟੀਫਿਕੇਟ|certificate)/i.test(s))return "ਇਮਤਿਹਾਨ ਅਤੇ ਸਰਟੀਫਿਕੇਟ ਸੰਬੰਧੀ ਜਾਣਕਾਰੀ ਲਈ Live Path Santhiya ਟੀਮ ਨਾਲ WhatsApp +91 7597384624 ਤੇ ਸੰਪਰਕ ਕਰੋ।";return "ਧੰਨਵਾਦ ਜੀ। ਇਸ ਸਵਾਲ ਦਾ ਸਹੀ ਜਵਾਬ ਦੇਣ ਲਈ ਸਾਡੀ ਟੀਮ ਨਾਲ WhatsApp ਤੇ ਸੰਪਰਕ ਕਰੋ: +91 7597384624।"; }
+chatToggle.addEventListener("click",()=>{const open=chatPanel.classList.toggle("open");chatToggle.setAttribute("aria-expanded",String(open));if(open)chatInput.focus()});
+chatClose.addEventListener("click",()=>{chatPanel.classList.remove("open");chatToggle.setAttribute("aria-expanded","false")});
+chatForm.addEventListener("submit",e=>{e.preventDefault();const q=chatInput.value.trim();if(!q)return;addChatMessage(q,"user");chatInput.value="";addChatMessage(getSanthiyaReply(q),"bot")});
+
+</script>
 </body></html>
