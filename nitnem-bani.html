@@ -7,7 +7,7 @@
 <main><section class="panel"><div class="top"><h1 id="readerTitle">ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹਿਬ</h1></div><div id="readerStatus" class="status">ਪਾਠ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</div><div id="scriptureText" lang="pa"></div></section></main><footer>ੴ Live Path Santhiya</footer>
 <script>
 const API="https://live-path-santhiya-reader.helpline-ngsf.workers.dev",params=new URLSearchParams(location.search),key=params.get("bani"),title=document.getElementById("readerTitle"),status=document.getElementById("readerStatus"),output=document.getElementById("scriptureText");
-async function load(){if(!key){status.textContent="ਕਿਰਪਾ ਕਰਕੇ ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ ਵਿੱਚੋਂ ਬਾਣੀ ਚੁਣੋ ਜੀ।";return;}
+async function load(){if(!key){status.textContent="ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ ਖੋਲ੍ਹੀ ਜਾ ਰਹੀ ਹੈ…";location.replace("nitnem-gutka-sahib.html");return;}
 try{const r=await fetch(API+"/api/bani/"+encodeURIComponent(key),{headers:{Accept:"application/json"}});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!d.bani||!Array.isArray(d.lines)||!d.lines.length)throw new Error("Empty");title.textContent=d.bani.title_gm||d.bani.title_en||"ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹਿਬ";d.lines.forEach(line=>{if(!line||typeof line.gurmukhi!=="string"||!line.gurmukhi.trim())return;const row=document.createElement("article");row.className="verse";const text=document.createElement("div");text.textContent=line.gurmukhi;row.appendChild(text);output.appendChild(row);});if(!output.children.length)throw new Error("No lines");status.textContent="";}catch(e){status.textContent="ਮਾਫ਼ ਕਰਨਾ ਜੀ, ਇਹ ਬਾਣੀ ਇਸ ਵੇਲੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।";}}
 load();
 </script></body></html>
