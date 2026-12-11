@@ -86,7 +86,7 @@ async function openAng(){
    output.appendChild(item);
   });
   if(!output.querySelector("article")) throw new Error("No readable Gurmukhi lines in response");
-  status.textContent="ਅੰਗ "+data.ang+" ਸਫਲਤਾਪੂਰਵਕ ਲੋਡ ਹੋ ਗਿਆ। ਗੁਰਬਾਣੀ ਮੂਲ ਸਰੋਤ ਤੋਂ ਜਿਉਂ ਦੀ ਤਿਉਂ ਦਿਖਾਈ ਗਈ ਹੈ।";
+  status.textContent="ਅੰਗ "+data.ang;
  }catch(err){
   status.textContent="ਮਾਫ਼ ਕਰਨਾ ਜੀ, ਇਸ ਵੇਲੇ ਪਾਠ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।";
   const detail=document.createElement("small");
