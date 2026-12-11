@@ -36,7 +36,8 @@ export default {
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
   const url=new URL(req.url), path=url.pathname.replace(/\/+$/,"")||"/";
   try{
-   if(path==="/api/health"&&req.method==="GET")return json({ok:true,service:"Live Path Santhiya API"});\n   if(path==="/api/setup/status"&&req.method==="GET"){const count=await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_users").first();return json({ok:true,setup_required:count.n===0});}
+   if(path==="/api/health"&&req.method==="GET")return json({ok:true,service:"Live Path Santhiya API"});
+   if(path==="/api/setup/status"&&req.method==="GET"){const count=await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_users").first();return json({ok:true,setup_required:count.n===0});}
    if(path==="/api/setup"&&req.method==="POST"){
     const data=await body(req); if(!data||!env.BOOTSTRAP_TOKEN)return fail("Admin setup is not configured",503);
     if(data.bootstrap_token!==env.BOOTSTRAP_TOKEN)return fail("Invalid setup token",401);
