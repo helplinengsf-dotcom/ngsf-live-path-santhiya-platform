@@ -21,5 +21,5 @@ if(name==="audit"){const j=await call("/api/audit");p.innerHTML='<h3>Recent Admi
 }catch(e){p.innerHTML='<div class="notice error">'+e.message+'</div>'}}
 async function review(id,action){if(!confirm(action==="approve"?"Approve this video?":"Reject this video?"))return;try{await call("/api/videos/"+encodeURIComponent(id)+"/"+action,"POST",{});loadPage("videos")}catch(e){alert(e.message)}}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>loadPage(b.dataset.page)));
-(async()=>{try{if(token){const j=await call("/api/me");currentAdmin=j.admin;showApp();loadPage("dashboard");return}}catch(e){localStorage.removeItem("lps_admin_token");token=""}try{await call("/api/health");const s=await call("/api/setup/status");}catch(e){/* setup visibility is enabled by deployment configuration */}})();
+(async()=>{try{if(token){const j=await call("/api/me");currentAdmin=j.admin;showApp();loadPage("dashboard");return}}catch(e){localStorage.removeItem("lps_admin_token");token=""}try{await call("/api/health");const s=await call("/api/setup/status");if(s.setup_required){el("setupBox").classList.remove("hidden");el("loginBox").classList.add("hidden");}}catch(e){message("Admin API is not connected yet. Please try again later.",true)}})();
 </script></body></html>
