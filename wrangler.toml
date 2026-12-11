@@ -1,0 +1,10 @@
+name = "live-path-santhiya-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-12"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ngsf-path-santhiya-db"
+database_id = "5efc1ed0-4c9e-460b-b333-0fd25db22ea6"
+migrations_dir = "migrations"
