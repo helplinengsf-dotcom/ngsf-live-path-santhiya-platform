@@ -79,10 +79,6 @@ async function openAng(){
    verse.textContent=line.gurmukhi;
    verse.style.cssText="font-size:1.35rem;line-height:2.15;color:#06163c";
    item.appendChild(verse);
-   const cite=document.createElement("small");
-   cite.textContent="ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ · ਅੰਗ "+(line.ang||data.ang);
-   cite.style.cssText="display:block;color:#8a6a2a;font-size:.78rem;margin-top:4px";
-   item.appendChild(cite);
    output.appendChild(item);
   });
   if(!output.querySelector("article")) throw new Error("No readable Gurmukhi lines in response");
