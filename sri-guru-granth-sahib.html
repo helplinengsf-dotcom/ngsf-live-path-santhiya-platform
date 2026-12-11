@@ -41,15 +41,17 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;bord
 <input id="angNumber" type="number" inputmode="numeric" min="1" max="1430" value="1" aria-describedby="angError">
 <div id="angError" role="alert" style="color:#a12b2b;font-size:.9rem;min-height:1.5em"></div>
 <div class="actions"><button class="primary" id="openAng" type="button">ਅੰਗ ਖੋਲ੍ਹੋ</button><button class="secondary" id="randomAng" type="button">ਅੰਗ 1 ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ</button></div>
-<div class="quick"><a href="https://gurbanisoul.com/reader?ang=1" target="_blank" rel="noopener">ਅੰਗ 1</a><a href="https://gurbanisoul.com/reader?ang=262" target="_blank" rel="noopener">ਅੰਗ 262</a><a href="https://gurbanisoul.com/reader?ang=504" target="_blank" rel="noopener">ਅੰਗ 504</a><a href="https://gurbanisoul.com/reader?ang=917" target="_blank" rel="noopener">ਅੰਗ 917</a><a href="https://gurbanisoul.com/reader?ang=1426" target="_blank" rel="noopener">ਅੰਗ 1426</a></div>
 </div>
-<div class="note"><strong>ਸਤਿਕਾਰ ਸਹਿਤ ਨੋਟ:</strong> ਪੂਰਾ ਗੁਰਬਾਣੀ ਪਾਠ ਇੱਕ ਪ੍ਰਮਾਣਿਤ ਬਾਹਰੀ Reader ਵਿੱਚ ਖੁੱਲ੍ਹੇਗਾ। ਇਸ ਪੇਜ ਉੱਤੇ ਗੁਰਬਾਣੀ ਦਾ ਪਾਠ ਕਾਪੀ ਕਰਕੇ ਨਹੀਂ ਰੱਖਿਆ ਗਿਆ; ਇਸ ਨਾਲ ਪਾਠ ਦੀ ਮੂਲ ਲਿਖਤ ਅਤੇ ਸਰੋਤ ਦੀ ਅਖੰਡਤਾ ਬਰਕਰਾਰ ਰਹਿੰਦੀ ਹੈ। ਬਾਹਰੀ Reader ਦੀ ਆਪਣੀ ਵਰਤੋਂ ਅਤੇ ਲਾਇਸੈਂਸ ਸ਼ਰਤਾਂ ਲਾਗੂ ਹੋ ਸਕਦੀਆਂ ਹਨ।</div>
-<p class="source">ਪਾਠ ਸਰੋਤ: <a href="https://gurbanisoul.com/reader?ang=1" target="_blank" rel="noopener">Sri Guru Granth Sahib Ji Reader</a> · <a href="https://docs.gurbanisoul.com/api/using-the-api/" target="_blank" rel="noopener">ਸਰੋਤ ਅਤੇ ਪਾਠ ਨੀਤੀ</a></p>
+<section class="readerbox" aria-live="polite" style="max-width:850px">
+<h2 style="text-align:center;color:var(--navy)">ਗੁਰਬਾਣੀ ਪਾਠ</h2>
+<div id="readerStatus" class="note" role="status">ਇਸ ਪੇਜ ਨੂੰ Live Path Santhiya ਦੇ ਅੰਦਰ ਹੀ ਪਾਠ ਦਿਖਾਉਣ ਲਈ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ। ਪਾਠ ਡਾਟਾ ਜੋੜਨ ਲਈ ਸਾਈਟ ਦੇ ਆਪਣੇ ਸੁਰੱਖਿਅਤ API/Cloudflare Worker ਦੀ ਲੋੜ ਹੈ।</div>
+<div id="scriptureText" lang="pa" style="font-size:1.35rem;line-height:2.2;text-align:center;white-space:pre-wrap;color:var(--navy);padding:18px 4px"></div>
+</section>
 </section></main>
 <footer><strong>ੴ Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><p><a href="index.html">ਮੁੱਖ ਪੰਨਾ</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></p></footer>
 <script>
 const input=document.getElementById("angNumber"),error=document.getElementById("angError");
-function openAng(){const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>1430){error.textContent="ਕਿਰਪਾ ਕਰਕੇ 1 ਤੋਂ 1430 ਵਿਚਕਾਰ ਸਹੀ ਅੰਗ ਨੰਬਰ ਭਰੋ।";input.focus();return;}error.textContent="";window.open("https://gurbanisoul.com/reader?ang="+n,"_blank","noopener");}
+function openAng(){const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>1430){error.textContent="ਕਿਰਪਾ ਕਰਕੇ 1 ਤੋਂ 1430 ਵਿਚਕਾਰ ਸਹੀ ਅੰਗ ਨੰਬਰ ਭਰੋ।";input.focus();return;}error.textContent="";document.getElementById("readerStatus").textContent="ਅੰਗ "+n+" ਚੁਣਿਆ ਗਿਆ ਹੈ। ਪਾਠ ਇਸੇ ਪੇਜ ਉੱਤੇ ਦਿਖਾਉਣ ਲਈ ਆਪਣੀ ਸਾਈਟ ਦਾ API ਜੋੜਨਾ ਬਾਕੀ ਹੈ।";document.getElementById("scriptureText").textContent="";}
 document.getElementById("openAng").addEventListener("click",openAng);
 document.getElementById("randomAng").addEventListener("click",()=>{input.value="1";openAng();});
 input.addEventListener("input",()=>error.textContent="");
