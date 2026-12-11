@@ -9,12 +9,26 @@
 const API="https://live-path-santhiya-reader.helpline-ngsf.workers.dev";
 const status=document.getElementById("status"),out=document.getElementById("text");
 async function getJson(url){const r=await fetch(url,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}
+async function findComposition(){
+ const searches=[
+  {q:"ਦਖਣੀ ਓਅੰਕਾਰੁ",mode:"gurmukhi"},
+  {q:"ਓਅੰਕਾਰੁ",mode:"gurmukhi"},
+  {q:"Dakhni Onkar",mode:"roman"},
+  {q:"Dakhni",mode:"auto"}
+ ];
+ for(const term of searches){
+  try{
+   const data=await getJson(API+"/api/search?q="+encodeURIComponent(term.q)+"&mode="+term.mode+"&limit=200");
+   const results=Array.isArray(data.results)?data.results:[];
+   const hit=results.find(x=>Number(x.ang)>=929&&Number(x.ang)<=938&&x.comp_id!==undefined&&x.comp_id!==null);
+   if(hit)return hit;
+  }catch(e){}
+ }
+ throw new Error("Dakhni Onkar composition was not found in search index");
+}
 async function load(){
  try{
-  const s=await getJson(API+"/api/search?q="+encodeURIComponent("Dakhni Onkar")+"&mode=english&limit=100");
-  const results=Array.isArray(s.results)?s.results:[];
-  const hit=results.find(x=>Number(x.ang)>=929&&Number(x.ang)<=938&&x.comp_id);
-  if(!hit)throw new Error("Composition not found in search");
+  const hit=await findComposition();
   const d=await getJson(API+"/api/shabad/"+encodeURIComponent(hit.comp_id));
   const lines=Array.isArray(d.lines)?d.lines:[];
   if(!lines.length)throw new Error("No composition lines");
@@ -22,16 +36,16 @@ async function load(){
   lines.forEach(line=>{
    if(!line||typeof line.gurmukhi!=="string"||!line.gurmukhi.trim())return;
    const el=document.createElement("div");
-   el.className="line"+(line.is_header?" header":"")+(line.is_rahao?" rahao":"");
+   el.className="line"+(Number(line.is_header)===1?" header":"")+(Number(line.is_rahao)===1?" rahao":"");
    el.textContent=line.gurmukhi;
-   if(line.is_rahao){const note=document.createElement("small");note.className="pause";note.textContent="ਰਹਾਉ";el.appendChild(note);}
+   if(Number(line.is_rahao)===1){const note=document.createElement("small");note.className="pause";note.textContent="ਰਹਾਉ";el.appendChild(note);}
    out.appendChild(el);
    if(line.stanza_index!==undefined&&previousGroup!==null&&line.stanza_index!==previousGroup){const gap=document.createElement("div");gap.style.height="10px";out.appendChild(gap);}
    if(line.stanza_index!==undefined)previousGroup=line.stanza_index;
   });
   if(!out.children.length)throw new Error("No displayable lines");
   status.textContent="";
- }catch(e){status.textContent="ਮਾਫ਼ ਕਰਨਾ ਜੀ, ਦਖਣੀ ਓਅੰਕਾਰੁ ਦਾ ਪ੍ਰਮਾਣਿਕ ਪਾਠ ਇਸ ਵੇਲੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।";}
+ }catch(e){status.textContent="ਮਾਫ਼ ਕਰਨਾ ਜੀ, ਦਖਣੀ ਓਅੰਕਾਰੁ ਦਾ ਪਾਠ ਸਰੋਤ ਤੋਂ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।";}
 }
 load();
 </script></body></html>
