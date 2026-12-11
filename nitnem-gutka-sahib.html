@@ -44,69 +44,25 @@ footer a{color:#f4d986;text-decoration:none}
 </header>
 <main>
 <section class="hero"><div class="seal">ੴ</div><h1>ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹਿਬ</h1><p>ਰੋਜ਼ਾਨਾ ਨਿਤਨੇਮ ਦੀਆਂ ਬਾਣੀਆਂ ਅਤੇ ਹੋਰ ਗੁਰਬਾਣੀ ਪਾਠ ਇੱਥੇ ਹੀ ਪੜ੍ਹੋ। ਬਾਣੀ ਦਾ ਮੂਲ ਗੁਰਮੁਖੀ ਪਾਠ ਬਿਨਾਂ ਬਦਲਾਅ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ।</p></section>
-<div class="layout">
-<section class="panel"><h2>ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ</h2><div id="baniList" class="status">ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div></section>
-<section class="panel" aria-live="polite">
-<div class="reader-head"><h2 id="readerTitle">ਪਾਠ ਲਈ ਬਾਣੀ ਚੁਣੋ</h2><select id="variantSelect" hidden aria-label="ਬਾਣੀ ਦਾ ਰੂਪ"></select></div>
-<div id="readerStatus" class="status">ਖੱਬੇ ਪਾਸੇ ਸੂਚੀ ਵਿੱਚੋਂ ਬਾਣੀ ਚੁਣੋ ਜੀ।</div>
-<div id="scriptureText" lang="pa"></div>
-</section>
-</div>
+<section class="panel" style="margin-top:22px"><h2>ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ</h2><p style="color:var(--muted)">ਜਿਸ ਬਾਣੀ ਦਾ ਪਾਠ ਪੜ੍ਹਨਾ ਹੈ, ਉਸ ਦੇ ਨਾਮ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ ਜੀ। ਪਾਠ ਵੱਖਰੇ ਪੇਜ ਉੱਤੇ ਖੁੱਲ੍ਹੇਗਾ।</p><div id="baniList" class="status">ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div></section>
 </main>
 <footer><strong>ੴ Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><a href="index.html">ਮੁੱਖ ਪੰਨਾ</a></footer>
 <script>
 const API="https://live-path-santhiya-reader.helpline-ngsf.workers.dev";
-const list=document.getElementById("baniList"), title=document.getElementById("readerTitle"), status=document.getElementById("readerStatus"), output=document.getElementById("scriptureText"), variantSelect=document.getElementById("variantSelect");
-let banis=[], selectedKey="", selectedBani=null;
-function safeText(value){return typeof value==="string"?value:"";}
-function showError(message){status.textContent=message;output.replaceChildren();}
-async function loadBani(key,variant){
- selectedKey=key; const bani=banis.find(x=>x.key===key); if(!bani)return;
- selectedBani=bani; title.textContent=bani.title_gm||bani.title_en||"ਬਾਣੀ";
- status.textContent="ਬਾਣੀ ਦਾ ਪਾਠ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"; output.replaceChildren();
- const buttons=list.querySelectorAll(".bani-button");buttons.forEach(b=>b.classList.toggle("active",b.dataset.key===key));
- try{
-  const url=API+"/api/bani/"+encodeURIComponent(key)+(variant?"?variant="+encodeURIComponent(variant):"");
-  const response=await fetch(url,{headers:{Accept:"application/json"}});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();
-  if(!data.bani||!Array.isArray(data.lines)||!data.lines.length)throw new Error("Empty bani");
-  const variants=Array.isArray(data.variants)?data.variants:[];
-  variantSelect.replaceChildren();
-  if(variants.length>1){variants.forEach(v=>{const opt=document.createElement("option");opt.value=v;opt.textContent=v;opt.selected=v===(data.bani.variant||variant);variantSelect.appendChild(opt);});variantSelect.hidden=false;}
-  else variantSelect.hidden=true;
-  data.lines.forEach(line=>{
-   if(!line||typeof line.gurmukhi!=="string"||!line.gurmukhi.trim())return;
-   const row=document.createElement("article");row.className="verse";
-   const text=document.createElement("div");text.textContent=line.gurmukhi;text.lang="pa";row.appendChild(text);
-   let citation="";
-   if(Number.isInteger(Number(line.ang))&&Number(line.ang)>0)citation="ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ · ਅੰਗ "+line.ang;
-   else if(line.source)citation=safeText(line.source)+(line.panna?" · ਪੰਨਾ "+line.panna:"");
-   if(citation){const cite=document.createElement("small");cite.className="source";cite.textContent=citation;row.appendChild(cite);}
-   output.appendChild(row);
-  });
-  if(!output.children.length)throw new Error("No readable lines");
-  status.textContent="";
- }catch(error){showError("ਮਾਫ਼ ਕਰਨਾ ਜੀ, ਇਹ ਬਾਣੀ ਇਸ ਵੇਲੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।");}
-}
-function renderList(){
- list.replaceChildren();
- if(!banis.length){list.textContent="ਇਸ ਵੇਲੇ ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ ਉਪਲਬਧ ਨਹੀਂ।";return;}
- banis.forEach(b=>{
-  const button=document.createElement("button");button.type="button";button.className="bani-button";button.dataset.key=b.key;
-  const name=document.createElement("strong");name.textContent=b.title_gm||b.title_en||b.key;
-  const info=document.createElement("small");info.textContent=(b.title_en||"")+(b.estimated_minutes?" · ਲਗਭਗ "+b.estimated_minutes+" ਮਿੰਟ":"");
-  button.append(name,info);button.addEventListener("click",()=>loadBani(b.key,b.variant||""));list.appendChild(button);
- });
-}
-variantSelect.addEventListener("change",()=>{if(selectedKey)loadBani(selectedKey,variantSelect.value);});
+const list=document.getElementById("baniList");
 async function init(){
  try{
   const response=await fetch(API+"/api/banis",{headers:{Accept:"application/json"}});
   if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();banis=Array.isArray(data.banis)?data.banis:[];
-  renderList();
-  const first=banis.find(x=>x.is_default===1)||banis[0];if(first)loadBani(first.key,first.variant||"");
+  const data=await response.json(), banis=Array.isArray(data.banis)?data.banis:[];
+  list.replaceChildren();
+  if(!banis.length){list.textContent="ਇਸ ਵੇਲੇ ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ ਉਪਲਬਧ ਨਹੀਂ।";return;}
+  banis.forEach(b=>{
+   const a=document.createElement("a");a.className="bani-button";a.style.display="block";a.style.textDecoration="none";a.href="nitnem-bani.html?bani="+encodeURIComponent(b.key);
+   const name=document.createElement("strong");name.textContent=b.title_gm||b.title_en||b.key;
+   const info=document.createElement("small");info.textContent=(b.title_en||"")+(b.estimated_minutes?" · ਲਗਭਗ "+b.estimated_minutes+" ਮਿੰਟ":"")+" · ਪਾਠ ਖੋਲ੍ਹੋ";
+   a.append(name,info);list.appendChild(a);
+  });
  }catch(error){list.textContent="ਮਾਫ਼ ਕਰਨਾ ਜੀ, ਬਾਣੀਆਂ ਦੀ ਸੂਚੀ ਇਸ ਵੇਲੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।";}
 }
 init();
