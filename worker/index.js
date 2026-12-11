@@ -1,5 +1,5 @@
 const cors = {
-  "Access-Control-Allow-Origin": "https://helplinengsf-dotcom.github.io",
+  "Access-Control-Allow-Origin": "https://feature-automatic-admin-pane.live-path-santhiya-platform.pages.dev",
   "Access-Control-Allow-Methods": "GET,POST,PATCH,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type,Authorization",
   "Access-Control-Max-Age": "86400"
