@@ -46,6 +46,7 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;bord
 <h2 style="text-align:center;color:var(--navy)">ਗੁਰਬਾਣੀ ਪਾਠ</h2>
 <div id="readerStatus" class="note" role="status">ਇਸ ਪੇਜ ਨੂੰ Live Path Santhiya ਦੇ ਅੰਦਰ ਹੀ ਪਾਠ ਦਿਖਾਉਣ ਲਈ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ। ਪਾਠ ਡਾਟਾ ਜੋੜਨ ਲਈ ਸਾਈਟ ਦੇ ਆਪਣੇ ਸੁਰੱਖਿਅਤ API/Cloudflare Worker ਦੀ ਲੋੜ ਹੈ।</div>
 <div id="scriptureText" lang="pa" style="font-size:1.35rem;line-height:2.2;text-align:center;white-space:pre-wrap;color:var(--navy);padding:18px 4px"></div>
+<div class="actions" style="max-width:520px;margin:18px auto 0"><button class="secondary" id="prevAng" type="button">← ਪਿਛਲਾ ਅੰਗ</button><button class="primary" id="nextAng" type="button">ਅਗਲਾ ਅੰਗ →</button></div>
 </section>
 </section></main>
 <footer><strong>ੴ Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><p><a href="index.html">ਮੁੱਖ ਪੰਨਾ</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></p></footer>
@@ -97,6 +98,8 @@ async function openAng(){
 }
 document.getElementById("openAng").addEventListener("click",openAng);
 document.getElementById("randomAng").addEventListener("click",()=>{input.value="1";openAng();});
+document.getElementById("prevAng").addEventListener("click",()=>{const n=Number(input.value);if(n>1){input.value=String(n-1);openAng();}else{error.textContent="ਇਹ ਪਹਿਲਾ ਅੰਗ ਹੈ।";}});
+document.getElementById("nextAng").addEventListener("click",()=>{const n=Number(input.value);if(n<1430){input.value=String(n+1);openAng();}else{error.textContent="ਇਹ ਆਖਰੀ ਅੰਗ 1430 ਹੈ।";}});
 input.addEventListener("input",()=>error.textContent="");
 openAng();
 input.addEventListener("keydown",e=>{if(e.key==="Enter")openAng();});
