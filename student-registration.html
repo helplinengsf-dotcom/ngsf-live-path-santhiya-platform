@@ -1,15 +1,80 @@
 <!doctype html>
-<html lang="pa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b49"><meta name="description" content="ਨਵੇਂ ਵਿਦਿਆਰਥੀਆਂ ਦੇ ਦਾਖ਼ਲੇ ਅਤੇ ਕੋਰਸ ਚੋਣ ਲਈ ਜਾਣਕਾਰੀ।"><title>ਵਿਦਿਆਰਥੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ | Live Path Santhiya</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
-:root{--navy:#06163c;--royal:#0b2b70;--gold:#e4bd59;--gold2:#f8e5a4;--cream:#fffaf0;--ink:#17233d;--muted:#64708a}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Gurmukhi",sans-serif;color:var(--ink);background:linear-gradient(180deg,#fffaf0,#f5eddc);line-height:1.8}
-header{background:linear-gradient(110deg,#04102e,#0b2b70);border-bottom:2px solid var(--gold);padding:12px max(4%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gold2);font-weight:800}.brand img{width:54px;height:54px;object-fit:contain;border-radius:50%;border:2px solid var(--gold)}.brand small{display:block;color:#fff;font-size:.68rem;letter-spacing:1px}
+<html lang="pa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06163c">
+<meta name="description" content="Live Path Santhiya ਵਿਦਿਆਰਥੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਲਾਗਇਨ।">
+<title>ਵਿਦਿਆਰਥੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ | Live Path Santhiya</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06163c;--royal:#0b2b70;--gold:#e4bd59;--gold2:#f8e5a4;--cream:#fffaf0;--ink:#17233d;--muted:#64708a;--line:#eadbb8}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Gurmukhi",sans-serif;color:var(--ink);background:linear-gradient(180deg,#fffaf0,#f3eddf);line-height:1.75}
+header{background:linear-gradient(110deg,#04102e,#0b2b70);border-bottom:2px solid var(--gold);padding:10px max(4%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gold2);font-weight:800}.brand img{width:52px;height:52px;object-fit:contain;border-radius:50%;border:2px solid var(--gold)}.brand small{display:block;color:#fff;font-size:.68rem;letter-spacing:1px}
 nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:.9rem}nav a:hover{color:var(--gold)}
-main{max-width:1050px;margin:42px auto;padding:0 18px}.panel{background:#fff;border:1px solid #e5cc88;border-radius:20px;padding:clamp(24px,5vw,48px);box-shadow:0 16px 40px #06163c12}
-h1,h2,h3{color:var(--navy)}h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 14px}h1:after{content:"";display:block;width:72px;height:3px;background:var(--gold);margin-top:12px}p,li{color:#4d5a72}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}.tile{display:block;text-decoration:none;background:linear-gradient(145deg,#fff,#fff8e7);border:1px solid #eadbb8;border-radius:16px;padding:20px;color:var(--navy);font-weight:700;box-shadow:0 8px 22px #06163c0b}.tile span{display:block;color:var(--muted);font-weight:400;font-size:.92rem;margin-top:6px}.btn{display:inline-block;margin-top:18px;padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#f5d982,#d6a938);color:#071b49;text-decoration:none;font-weight:800}
+main{max-width:1050px;margin:36px auto;padding:0 18px}.hero{text-align:center;color:white;background:radial-gradient(circle at 90% 0%,#244c87 0%,transparent 42%),linear-gradient(135deg,#06163c,#0b2b70);border:1px solid var(--gold);border-radius:22px;padding:30px 18px;margin-bottom:22px;box-shadow:0 16px 42px #06163c20}.hero h1{color:var(--gold);margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}.hero p{color:#e6edf9;margin:8px 0 0}
+.panel{background:#fff;border:1px solid #e5cc88;border-radius:20px;padding:clamp(22px,4vw,38px);box-shadow:0 14px 38px #06163c12;margin:18px 0}
+h2,h3{color:var(--navy);margin-top:0}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.tab{border:1px solid var(--gold);border-radius:999px;padding:10px 20px;background:#fff8e7;color:var(--navy);font:inherit;font-weight:800;cursor:pointer}.tab.active{background:linear-gradient(135deg,#f5d982,#d6a938);color:#071b49}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{margin:7px 0}label{display:block;color:var(--navy);font-weight:700;margin-bottom:5px}input,select{width:100%;padding:12px 13px;border:1px solid #d8c38e;border-radius:10px;background:#fffdf8;font:inherit;color:var(--ink)}input:focus,select:focus{outline:2px solid #b8c8e6;border-color:var(--royal)}.full{grid-column:1/-1}.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:999px;padding:12px 23px;background:linear-gradient(135deg,#f5d982,#d6a938);color:#071b49;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.secondary{background:var(--royal);color:#fff}.hint{color:var(--muted);font-size:.9rem}.status{display:none;padding:13px 15px;border-radius:11px;margin:15px 0;background:#eef4ff;color:#18345f;border:1px solid #cbd9ef}.status.show{display:block}.status.error{background:#fff0ee;color:#8c261f;border-color:#efc1bc}.status.success{background:#edf8f0;color:#17613a;border-color:#b7dfc4}
+.verify-box{display:grid;grid-template-columns:1fr 1fr;gap:14px}.verify-option{border:1px solid var(--line);border-radius:14px;padding:18px;background:linear-gradient(145deg,#fff,#fff8e7)}.verify-option strong{display:block;color:var(--navy);font-size:1.05rem}.tag{display:inline-block;margin-top:8px;border:1px solid #e5cc88;border-radius:999px;padding:3px 10px;color:#795d1e;background:#fff4d3;font-size:.8rem;font-weight:700}
 footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;border-top:2px solid var(--gold);margin-top:55px}footer a{color:#f4d986;text-decoration:none;margin:0 8px}
-@media(max-width:760px){header{align-items:flex-start;flex-direction:column;padding:12px 16px}nav{gap:10px 14px}main{margin:22px auto}.brand img{width:46px;height:46px}}
-</style></head><body>
-<header><a class="brand" href="index.html"><img src="live-path-santhiya-logo.png" alt="Live Path Santhiya"><span>LIVE PATH SANTHIYA<small>GURBANI · SHRADDHA · SEVA</small></span></a><nav><a href="index.html">ਮੁੱਖ ਪੰਨਾ</a><a href="about-us.html">ਸਾਡੇ ਬਾਰੇ</a><a href="courses.html">ਸਿੱਖਿਆ</a><a href="classes.html">ਕਲਾਸਾਂ</a><a href="contact-us.html">ਸੰਪਰਕ</a></nav></header>
-<main><article class="panel"><h1>ਵਿਦਿਆਰਥੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ</h1><p>ਨਵੇਂ ਵਿਦਿਆਰਥੀਆਂ ਦੇ ਦਾਖ਼ਲੇ ਅਤੇ ਕੋਰਸ ਚੋਣ ਲਈ ਜਾਣਕਾਰੀ।</p><h2>ਦਾਖ਼ਲਾ</h2><p>ਆਨਲਾਈਨ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਫਾਰਮ ਹਾਲੇ ਸਰਗਰਮ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਦਾਖ਼ਲੇ ਦੀ ਸ਼ੁਰੂਆਤ ਅਤੇ ਲੋੜੀਂਦੇ ਵੇਰਵੇ ਜਲਦੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।</p><a class="btn" href="contact-us.html">ਦਾਖ਼ਲੇ ਲਈ ਸੰਪਰਕ ਕਰੋ</a><a class="btn" href="index.html">ਮੁੱਖ ਪੰਨੇ ਤੇ ਵਾਪਸ ਜਾਓ</a></article></main>
-<footer><strong>ੴ Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><p><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a></p><p>Supported by New Granthi Singh Federation International · Regd CIN: U85300PB2022NPL056363</p><p class="site-credit"><a href="https://newgranthisinghfederation.in/index.html" target="_blank" rel="noopener noreferrer">Website Design By New Granthi Singh Federation</a></p></footer></body></html>
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column;padding:12px 16px}nav{gap:10px 14px}main{margin:22px auto}.brand img{width:46px;height:46px}.form-grid,.verify-box{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="live-path-santhiya-logo.png" alt="Live Path Santhiya"><span>LIVE PATH SANTHIYA<small>GURBANI · SHRADDHA · SEVA</small></span></a><nav><a href="index.html">ਮੁੱਖ ਪੰਨਾ</a><a href="courses.html">ਸਿੱਖਿਆ</a><a href="classes.html">ਕਲਾਸਾਂ</a><a href="live-class.html">Live Class</a><a href="contact-us.html">ਸੰਪਰਕ</a></nav></header>
+<main>
+<section class="hero"><h1>ਵਿਦਿਆਰਥੀ ਦਾਖ਼ਲਾ ਅਤੇ ਖਾਤਾ</h1><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ ਨਾਲ ਜੁੜੋ</p></section>
+<section class="panel">
+<div class="tabs"><button class="tab active" type="button" data-view="register">ਨਵੀਂ ਰਜਿਸਟ੍ਰੇਸ਼ਨ</button><button class="tab" type="button" data-view="login">Student Login</button></div>
+<div id="registerView">
+<h2>ਵਿਦਿਆਰਥੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ</h2>
+<p class="hint">ਆਪਣਾ ਨਾਮ, ਈਮੇਲ ਅਤੇ ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਭਰੋ। ਖਾਤਾ ਮੌਜੂਦਾ Live Path Santhiya Student API ਨਾਲ ਬਣਾਇਆ ਜਾਵੇਗਾ।</p>
+<form id="registerForm">
+<div class="form-grid">
+<div class="field"><label for="full_name">ਪੂਰਾ ਨਾਮ *</label><input id="full_name" name="full_name" autocomplete="name" required maxlength="120"></div>
+<div class="field"><label for="email">ਈਮੇਲ ਪਤਾ *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="190"></div>
+<div class="field"><label for="password">ਪਾਸਵਰਡ *</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required><small class="hint">ਘੱਟੋ-ਘੱਟ 10 ਅੱਖਰ।</small></div>
+<div class="field"><label for="country">ਦੇਸ਼</label><select id="country" name="country"><option value="India">ਭਾਰਤ (India)</option><option value="Other">ਹੋਰ ਦੇਸ਼ (Outside India)</option></select></div>
+<div class="field full"><button class="btn" id="registerBtn" type="submit">ਰਜਿਸਟਰ ਕਰੋ</button></div>
+</div>
+</form>
+<div id="registerStatus" class="status" role="status" aria-live="polite"></div>
+</div>
+<div id="loginView" hidden>
+<h2>ਵਿਦਿਆਰਥੀ ਲਾਗਇਨ</h2><p class="hint">ਆਪਣੇ ਰਜਿਸਟਰਡ ਈਮੇਲ ਅਤੇ ਪਾਸਵਰਡ ਨਾਲ ਲਾਗਇਨ ਕਰੋ।</p>
+<form id="loginForm"><div class="form-grid">
+<div class="field"><label for="loginEmail">ਈਮੇਲ *</label><input id="loginEmail" name="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="loginPassword">ਪਾਸਵਰਡ *</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required></div>
+<div class="field full"><button class="btn secondary" id="loginBtn" type="submit">Login ਕਰੋ</button></div>
+</div></form><div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+</div>
+</section>
+<section class="panel">
+<h2>ਪਛਾਣ ਦੀ ਤਸਦੀਕ (Identity Verification)</h2>
+<p class="hint">ਭਾਰਤ ਅਤੇ ਵਿਦੇਸ਼ਾਂ ਦੇ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਵੱਖ-ਵੱਖ ਪਛਾਣ ਤਸਦੀਕ ਦੀ ਸਹੂਲਤ ਯੋਜਿਤ ਹੈ।</p>
+<div class="verify-box">
+<div class="verify-option"><strong>🇮🇳 ਭਾਰਤੀ ਵਿਦਿਆਰਥੀ</strong><p class="hint">Aadhaar / DigiLocker ਰਾਹੀਂ ਤਸਦੀਕ</p><span class="tag">ਸੁਰੱਖਿਅਤ API ਜੋੜਨਾ ਬਾਕੀ</span></div>
+<div class="verify-option"><strong>🌍 ਅੰਤਰਰਾਸ਼ਟਰੀ ਵਿਦਿਆਰਥੀ</strong><p class="hint">Passport ਜਾਂ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਪਛਾਣ ਦਸਤਾਵੇਜ਼</p><span class="tag">ਦਸਤਾਵੇਜ਼ ਤਸਦੀਕ ਜੋੜਨਾ ਬਾਕੀ</span></div>
+</div>
+<p class="hint">ਸੁਰੱਖਿਆ ਲਈ ਇਸ ਪੇਜ 'ਤੇ Aadhaar ਨੰਬਰ, OTP ਜਾਂ Passport ਦੀ ਕਾਪੀ ਨਾ ਭਰੋ। ਤਸਦੀਕ ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਸੁਰੱਖਿਅਤ ਪ੍ਰਦਾਤਾ ਦੇ ਫਲੋ ਰਾਹੀਂ ਚਾਲੂ ਕੀਤੀ ਜਾਵੇਗੀ।</p>
+</section>
+<section class="panel">
+<h2>ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਤੋਂ ਬਾਅਦ</h2>
+<div class="verify-box">
+<div><strong>Student Dashboard / Live Class</strong><p class="hint">ਆਪਣੀ ਕਲਾਸ ਵਿੱਚ ਦਾਖ਼ਲ ਹੋਣ ਲਈ Live Classroom ਖੋਲ੍ਹੋ।</p><a class="btn secondary" href="live-class.html">Live Classroom ਖੋਲ੍ਹੋ</a></div>
+<div><strong>ਸਹਾਇਤਾ</strong><p class="hint">ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਜਾਂ ਲਾਗਇਨ ਵਿੱਚ ਮੁਸ਼ਕਲ ਹੋਵੇ ਤਾਂ ਸੰਪਰਕ ਕਰੋ।</p><a class="btn" href="contact-us.html">ਸੰਪਰਕ ਕਰੋ</a></div>
+</div>
+</section>
+</main>
+<footer><strong>ੴ Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><p><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a></p><p>New Granthi Singh Federation International · Regd CIN: U85300PB2022NPL056363</p></footer>
+<script>
+const API="https://live-path-santhiya-api.helpline-ngsf.workers.dev";
+const $=id=>document.getElementById(id);
+function status(id,message,type=""){const el=$(id);el.textContent=message;el.className="status show"+(type?" "+type:"")}
+document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{const view=btn.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b===btn));$("registerView").hidden=view!=="register";$("loginView").hidden=view!=="login"}));
+async function send(path,form){const response=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});let data={};try{data=await response.json()}catch{}if(!response.ok||!data.ok)throw new Error(data.error||"ਸੇਵਾ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ।");return data}
+$("registerForm").addEventListener("submit",async e=>{e.preventDefault();$("registerBtn").disabled=true;try{await send("/api/student/register",e.currentTarget);status("registerStatus","ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸਫਲ ਹੋ ਗਈ ਹੈ। ਹੁਣ Student Login ਟੈਬ ਰਾਹੀਂ ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਦਾਖ਼ਲ ਹੋਵੋ।","success");e.currentTarget.reset()}catch(err){status("registerStatus",err.message,"error")}finally{$("registerBtn").disabled=false}});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{await send("/api/student/login",e.currentTarget);status("loginStatus","ਲਾਗਇਨ ਸਫਲ ਹੈ। Live Classroom ਵਿੱਚ ਜਾਣ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ ਬਟਨ ਵਰਤੋ।","success");const link=document.createElement("a");link.href="live-class.html";link.className="btn secondary";link.textContent="Live Classroom ਖੋਲ੍ਹੋ";$("loginStatus").append(document.createElement("br"),link)}catch(err){status("loginStatus",err.message,"error")}finally{$("loginBtn").disabled=false}});
+</script>
+</body></html>
