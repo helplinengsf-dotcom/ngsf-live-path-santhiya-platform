@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2457"><title>ID Card Verification | Live Path Santhiya</title>
+<style>
+:root{--navy:#0b2457;--blue:#153f80;--gold:#d8b64e;--bg:#f4f6fb;--ink:#17243b;--muted:#69758a;--green:#13834a;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Gurmukhi","Nirmala UI",Arial,sans-serif}
+header{background:linear-gradient(110deg,#071a46,#153f80);color:white;padding:20px 16px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:760px;margin:auto}header strong{font-size:19px;letter-spacing:.3px}header p{margin:6px 0 0;color:#f4df9b;font-size:13px}
+main{padding:28px 14px 50px}.panel{background:white;border:1px solid #e1e6ef;border-radius:18px;padding:24px;box-shadow:0 8px 28px #132b5510}
+h1{font-size:25px;margin:0 0 7px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 22px}
+.search{display:flex;gap:9px;flex-wrap:wrap}.search input{flex:1;min-width:180px;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px}.search button{border:0;border-radius:10px;padding:13px 20px;background:var(--gold);color:#17243b;font-weight:800;font-size:15px}
+#result{margin-top:20px}.status{padding:16px;border-radius:12px;background:#f1f5fb;color:var(--muted)}.valid{background:#eaf7ef;border:1px solid #b6e0c4;color:#17663a}.invalid{background:#fff0ef;border:1px solid #f2c2be;color:#a3241b}
+.result-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}.check{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:#d4f0df;color:#137a43;font-size:25px;font-weight:bold}.result-head h2{margin:0;color:#17663a;font-size:20px}.result-head small{color:#53705d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{padding:12px;border:1px solid #e5eaf1;border-radius:10px;min-width:0}.item label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.item b{font-size:15px;overflow-wrap:anywhere}.wide{grid-column:1/-1}.pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#e5f5eb;color:#17663a;font-size:12px;font-weight:bold}
+footer{text-align:center;color:#6b7280;font-size:12px;padding:22px}
+@media(max-width:520px){.panel{padding:18px}.grid{grid-template-columns:1fr}h1{font-size:22px}}
+</style></head>
+<body>
+<header><div class="wrap"><strong>ੴ LIVE PATH SANTHIYA</strong><p>NEW GRANTHI SINGH FEDERATION INTERNATIONAL</p></div></header>
+<main><div class="wrap"><section class="panel">
+<h1>ID Card Verification / ਪਛਾਣ ਪੱਤਰ ਜਾਂਚ</h1>
+<p class="sub">QR Code ਰਾਹੀਂ ਅਧਿਕਾਰਤ ID Card ਦੀ ਸਥਿਤੀ ਜਾਂਚੋ।</p>
+<form class="search" id="verifyForm"><input id="number" name="number" autocomplete="off" placeholder="ID Card Number (ਉਦਾਹਰਨ: LPS-2026-...)" required><button type="submit">Verify Card</button></form>
+<div id="result" aria-live="polite"><div class="status">ID Card Number ਭਰੋ ਜਾਂ ਕਾਰਡ ਉੱਤੇ ਦਿੱਤਾ QR Code Scan ਕਰੋ।</div></div>
+</section></div></main>
+<footer>Service · Unity · Humanity<br>Live Path Santhiya · New Granthi Singh Federation International</footer>
+<script>
+const API="https://live-path-santhiya-api.helpline-ngsf.workers.dev";
+const $=id=>document.getElementById(id);
+function safe(v){return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showError(msg){$("result").innerHTML='<div class="status invalid"><b>✕ Verification Failed</b><br>'+safe(msg)+'</div>'}
+async function verify(number){
+ $("number").value=number;
+ $("result").innerHTML='<div class="status">ਕਾਰਡ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</div>';
+ try{
+  const r=await fetch(API+"/api/id-cards/verify?number="+encodeURIComponent(number),{cache:"no-store"});
+  const j=await r.json();
+  if(!r.ok||!j.ok||!j.card){showError(j.error||"ਇਹ ID Card ਰਿਕਾਰਡ ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ।");return}
+  const c=j.card,active=String(c.status||"").toLowerCase()==="active";
+  if(!active){$("result").innerHTML='<div class="status invalid"><b>⚠ ID Card Active ਨਹੀਂ ਹੈ</b><br>ਇਸ ਕਾਰਡ ਦੀ ਮੌਜੂਦਾ ਸਥਿਤੀ: '+safe(c.status)+'</div>';return}
+  $("result").innerHTML='<div class="status valid"><div class="result-head"><div class="check">✓</div><div><h2>Verified Official ID Card</h2><small>ਇਹ ਕਾਰਡ Live Path Santhiya ਦੇ ਰਿਕਾਰਡ ਵਿੱਚ ਮੌਜੂਦ ਹੈ।</small></div></div><div class="grid"><div class="item"><label>Card Holder / ਨਾਮ</label><b>'+safe(c.person_name)+'</b></div><div class="item"><label>Card Number / ID ਨੰਬਰ</label><b>'+safe(c.card_number)+'</b></div><div class="item"><label>Designation / ਅਹੁਦਾ</label><b>'+safe(c.designation||c.person_type)+'</b></div><div class="item"><label>Member Type</label><b>'+safe(c.person_type)+'</b></div><div class="item"><label>Issued Date</label><b>'+safe(c.issued_at)+'</b></div><div class="item"><label>Valid Until</label><b>'+safe(c.valid_until||"As per policy")+'</b></div><div class="item wide"><label>Verification Status</label><span class="pill">ACTIVE · VERIFIED</span></div></div></div>';
+ }catch(e){showError("Verification service ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।")}
+}
+$("verifyForm").addEventListener("submit",e=>{e.preventDefault();const n=$("number").value.trim();if(n)verify(n)});
+const q=new URLSearchParams(location.search).get("number");if(q)verify(q);
+</script></body></html>
