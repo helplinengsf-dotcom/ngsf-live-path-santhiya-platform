@@ -44,6 +44,11 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;bord
 <button class="secondary" type="button" data-santhiya="daudar">ਭਾਈ ਜਸਵੰਤ ਸਿੰਘ ਜੀ ਦੌਦਰ ਵਾਲੀ ਸੰਥਿਆ</button>
 </div>
 <div id="santhiyaSelection" class="note" role="status" style="margin-top:18px">ਕਿਰਪਾ ਕਰਕੇ ਉੱਪਰੋਂ ਸੰਥਿਆ ਦੀ ਚੋਣ ਕਰੋ ਜੀ।</div>
+<div id="santhiyaEmbedWrap" style="display:none;margin-top:16px;border:1px solid #e5cc88;border-radius:14px;overflow:hidden;background:#fff">
+<div style="padding:12px 14px;background:#f8f0dc;color:#071b49;font-weight:800" id="santhiyaEmbedTitle">ਸੰਥਿਆ ਆਡੀਓ ਸਰੋਤ</div>
+<iframe id="santhiyaEmbed" title="ਸੰਥਿਆ ਆਡੀਓ ਅਤੇ ਪਾਠ" src="about:blank" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:620px;border:0;background:#fff"></iframe>
+<div style="padding:12px;text-align:center"><a id="santhiyaSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="color:#0b2b70;font-weight:800">ਜੇ ਅੰਦਰ ਪੇਜ ਨਾ ਖੁੱਲ੍ਹੇ ਤਾਂ ਸਰੋਤ ਵੱਖਰੇ ਖੋਲ੍ਹੋ</a></div>
+</div>
 <div style="margin-top:18px;padding:16px;border:1px solid #e5cc88;border-radius:14px;background:#fffdf7">
 <label for="santhiyaAudio">ਚੁਣੀ ਹੋਈ ਸੰਥਿਆ ਦੀ ਆਡੀਓ</label>
 <audio id="santhiyaAudio" controls preload="none" style="width:100%" aria-label="ਸੰਥਿਆ ਆਡੀਓ ਪਲੇਅਰ"></audio>
@@ -67,14 +72,23 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;bord
 <script>
 const input=document.getElementById("angNumber"),error=document.getElementById("angError");
 const santhiyaSelection=document.getElementById("santhiyaSelection");
+const santhiyaEmbedWrap=document.getElementById("santhiyaEmbedWrap");
+const santhiyaEmbed=document.getElementById("santhiyaEmbed");
+const santhiyaEmbedTitle=document.getElementById("santhiyaEmbedTitle");
+const santhiyaSourceLink=document.getElementById("santhiyaSourceLink");
 const audioStatus=document.getElementById("audioStatus");
 const santhiyaAudio=document.getElementById("santhiyaAudio");
 document.querySelectorAll("[data-santhiya]").forEach(button=>{
  button.addEventListener("click",()=>{
   const selected=button.dataset.santhiya;
   const name=selected==="damdami"?"ਦਮਦਮੀ ਟਕਸਾਲ ਸੰਥਿਆ":"ਭਾਈ ਜਸਵੰਤ ਸਿੰਘ ਜੀ ਦੌਦਰ ਵਾਲੀ ਸੰਥਿਆ";
-  santhiyaSelection.textContent="ਚੁਣੀ ਗਈ ਸੰਥਿਆ: "+name+"। ਇਸ ਸੰਥਿਆ ਦੀ ਪ੍ਰਮਾਣਿਤ ਆਡੀਓ ਰਿਕਾਰਡਿੰਗ ਜੋੜੀ ਜਾਣੀ ਬਾਕੀ ਹੈ।";
-  audioStatus.textContent="ਚੁਣੀ ਗਈ ਸੰਥਿਆ ਲਈ ਅਧਿਕਾਰਤ/ਇਜਾਜ਼ਤਸ਼ੁਦਾ ਆਡੀਓ ਲਿੰਕ ਮਿਲਣ ਉਪਰੰਤ ਪਲੇਅਰ ਚਾਲੂ ਕੀਤਾ ਜਾਵੇਗਾ।";
+  santhiyaSelection.textContent="ਚੁਣੀ ਗਈ ਸੰਥਿਆ: "+name+"। ਆਡੀਓ ਅਸਲ ਪ੍ਰਕਾਸ਼ਕ ਦੇ ਸਰੋਤ ਤੋਂ ਲੋਡ ਹੋਵੇਗੀ।";
+  const sourceUrl=selected==="damdami"?"https://www.damdamitaksal.com/audio/listen/D/1491-damdamitaksaal-org/1464-santhiya-of-sri-guru-granth-sahib-jee":"https://sikh-university.dosanjhlabs.com/santhiya?src=sggs";
+  santhiyaEmbedTitle.textContent=name+" — ਆਡੀਓ / Read-along";
+  santhiyaEmbed.src=sourceUrl;
+  santhiyaSourceLink.href=sourceUrl;
+  santhiyaEmbedWrap.style.display="block";
+  audioStatus.textContent="ਇਹ ਆਡੀਓ ਬਾਹਰੀ ਪ੍ਰਕਾਸ਼ਕ ਦੇ ਪਲੇਅਰ ਰਾਹੀਂ ਚੱਲਦੀ ਹੈ; ਰਿਕਾਰਡਿੰਗ ਸਾਡੀ ਵੈੱਬਸਾਈਟ 'ਤੇ ਕਾਪੀ ਨਹੀਂ ਕੀਤੀ ਗਈ।";
   santhiyaAudio.pause();
   santhiyaAudio.removeAttribute("src");
   santhiyaAudio.load();
