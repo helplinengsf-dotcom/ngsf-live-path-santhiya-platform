@@ -89,7 +89,8 @@ document.querySelectorAll("[data-santhiya]").forEach(button=>{
   santhiyaSourceLink.href=sourceUrl;
   santhiyaEmbedWrap.style.display="block";
   audioStatus.textContent="ਇਹ ਆਡੀਓ ਬਾਹਰੀ ਪ੍ਰਕਾਸ਼ਕ ਦੇ ਪਲੇਅਰ ਰਾਹੀਂ ਚੱਲਦੀ ਹੈ; ਰਿਕਾਰਡਿੰਗ ਸਾਡੀ ਵੈੱਬਸਾਈਟ 'ਤੇ ਕਾਪੀ ਨਹੀਂ ਕੀਤੀ ਗਈ।";
-  santhiyaAudio.pause();\n  santhiyaAudio.parentElement.style.display="none";
+  santhiyaAudio.pause();
+  santhiyaAudio.parentElement.style.display="none";
   santhiyaAudio.removeAttribute("src");
   santhiyaAudio.load();
   document.querySelectorAll("[data-santhiya]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
