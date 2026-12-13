@@ -36,6 +36,20 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;bord
 <div class="seal">ੴ</div><div class="kicker">ਗੁਰਬਾਣੀ · ਸ਼ਰਧਾ · ਸੇਵਾ</div>
 <h1>ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ</h1>
 <p class="intro">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਸੰਪੂਰਨ ਸਰੂਪ ਦੇ 1430 ਅੰਗਾਂ ਵਿੱਚੋਂ ਆਪਣੀ ਪਸੰਦ ਦਾ ਅੰਗ ਚੁਣ ਕੇ ਆਨਲਾਈਨ ਪਾਠ ਪੜ੍ਹੋ।</p>
+<section class="readerbox" style="max-width:850px" aria-labelledby="santhiyaTitle">
+<h2 id="santhiyaTitle" style="text-align:center;color:var(--navy)">ਆਡੀਓ ਪਾਠ ਅਤੇ ਸੰਥਿਆ</h2>
+<p style="text-align:center;color:var(--muted)">ਆਪਣੀ ਪਸੰਦ ਦੀ ਸੰਥਿਆ ਚੁਣੋ। ਦੋਵੇਂ ਪਰੰਪਰਾਵਾਂ ਲਈ ਵੱਖਰੇ ਭਾਗ ਰੱਖੇ ਗਏ ਹਨ।</p>
+<div class="quick" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<button class="secondary" type="button" data-santhiya="damdami">ਦਮਦਮੀ ਟਕਸਾਲ ਸੰਥਿਆ</button>
+<button class="secondary" type="button" data-santhiya="daudar">ਭਾਈ ਜਸਵੰਤ ਸਿੰਘ ਜੀ ਦੌਦਰ ਵਾਲੀ ਸੰਥਿਆ</button>
+</div>
+<div id="santhiyaSelection" class="note" role="status" style="margin-top:18px">ਕਿਰਪਾ ਕਰਕੇ ਉੱਪਰੋਂ ਸੰਥਿਆ ਦੀ ਚੋਣ ਕਰੋ ਜੀ।</div>
+<div style="margin-top:18px;padding:16px;border:1px solid #e5cc88;border-radius:14px;background:#fffdf7">
+<label for="santhiyaAudio">ਚੁਣੀ ਹੋਈ ਸੰਥਿਆ ਦੀ ਆਡੀਓ</label>
+<audio id="santhiyaAudio" controls preload="none" style="width:100%" aria-label="ਸੰਥਿਆ ਆਡੀਓ ਪਲੇਅਰ"></audio>
+<p id="audioStatus" style="font-size:.88rem;color:#6a7282;margin:8px 0 0">ਆਡੀਓ ਰਿਕਾਰਡਿੰਗਾਂ ਦੇ ਪ੍ਰਮਾਣਿਤ ਲਿੰਕ ਮਿਲਣ ਉਪਰੰਤ ਇੱਥੇ ਜੋੜੇ ਜਾਣਗੇ।</p>
+</div>
+</section>
 <div class="readerbox">
 <label for="angNumber">ਅੰਗ ਨੰਬਰ ਚੁਣੋ (1 ਤੋਂ 1430)</label>
 <input id="angNumber" type="number" inputmode="numeric" min="1" max="1430" value="1" aria-describedby="angError">
@@ -52,6 +66,22 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;bord
 <footer><strong>ੴ #NGSF Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><p><a href="index.html">ਮੁੱਖ ਪੰਨਾ</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></p><p class="site-credit"><a href="https://newgranthisinghfederation.in/index.html" target="_blank" rel="noopener noreferrer">Website Design By New Granthi Singh Federation</a></p></footer>
 <script>
 const input=document.getElementById("angNumber"),error=document.getElementById("angError");
+const santhiyaSelection=document.getElementById("santhiyaSelection");
+const audioStatus=document.getElementById("audioStatus");
+const santhiyaAudio=document.getElementById("santhiyaAudio");
+document.querySelectorAll("[data-santhiya]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const selected=button.dataset.santhiya;
+  const name=selected==="damdami"?"ਦਮਦਮੀ ਟਕਸਾਲ ਸੰਥਿਆ":"ਭਾਈ ਜਸਵੰਤ ਸਿੰਘ ਜੀ ਦੌਦਰ ਵਾਲੀ ਸੰਥਿਆ";
+  santhiyaSelection.textContent="ਚੁਣੀ ਗਈ ਸੰਥਿਆ: "+name+"। ਇਸ ਸੰਥਿਆ ਦੀ ਪ੍ਰਮਾਣਿਤ ਆਡੀਓ ਰਿਕਾਰਡਿੰਗ ਜੋੜੀ ਜਾਣੀ ਬਾਕੀ ਹੈ।";
+  audioStatus.textContent="ਚੁਣੀ ਗਈ ਸੰਥਿਆ ਲਈ ਅਧਿਕਾਰਤ/ਇਜਾਜ਼ਤਸ਼ੁਦਾ ਆਡੀਓ ਲਿੰਕ ਮਿਲਣ ਉਪਰੰਤ ਪਲੇਅਰ ਚਾਲੂ ਕੀਤਾ ਜਾਵੇਗਾ।";
+  santhiyaAudio.pause();
+  santhiyaAudio.removeAttribute("src");
+  santhiyaAudio.load();
+  document.querySelectorAll("[data-santhiya]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+ });
+});
+
 const API_BASE="https://live-path-santhiya-reader.helpline-ngsf.workers.dev";
 async function openAng(){
  const n=Number(input.value);
