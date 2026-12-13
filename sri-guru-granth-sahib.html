@@ -48,24 +48,6 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;bord
 <strong>Live Path Santhiya Audio Library</strong><br>
 ਇਹ ਸਾਡਾ ਆਪਣਾ ਆਡੀਓ ਪਲੇਅਰ ਹੈ। ਅੰਗ-ਵਾਰ MP3 ਰਿਕਾਰਡਿੰਗਾਂ ਅਧਿਕਾਰ ਅਤੇ ਮਨਜ਼ੂਰੀ ਮਿਲਣ ਤੋਂ ਬਾਅਦ ਸਾਡੇ Cloudflare R2 ਸਟੋਰੇਜ ਵਿੱਚ ਜੋੜੀਆਂ ਜਾਣਗੀਆਂ।
 </div>
-<section class="readerbox" style="max-width:850px;margin-top:20px">
-<h2 style="text-align:center;color:var(--navy)">ਸੰਥਿਆ ਵੀਡੀਓ ਲਾਇਬ੍ਰੇਰੀ</h2>
-<p class="intro">ਤੁਹਾਡੇ ਭੇਜੇ ਵੀਡੀਓ ਇੱਥੇ ਆਪਣੀ ਵੈੱਬਸਾਈਟ ਦੇ ਅੰਦਰ ਚੁਣ ਕੇ ਦੇਖੋ। ਵੀਡੀਓ YouTube ਤੋਂ ਚੱਲੇਗੀ।</p>
-<div class="quick" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-<button class="secondary" type="button" data-video="bRPmaF-l6g8">ਗਿਆਨੀ ਜਗਤਾਰ ਸਿੰਘ ਜਾਚਕ ਜੀ — ਅੰਗ 1–13</button>
-<button class="secondary" type="button" data-video="AeNEFTk8DJk">ਸੰਥਿਆ ਵੀਡੀਓ 2</button>
-<button class="secondary" type="button" data-video="mpQDgiyEzqE">ਸੰਥਿਆ ਵੀਡੀਓ 3</button>
-<button class="secondary" type="button" data-video="AW5EsWx1SwQ">ਸੰਥਿਆ ਵੀਡੀਓ 4</button>
-<button class="secondary" type="button" data-video="sVZK_2pRi5w">ਸੰਥਿਆ ਵੀਡੀਓ 5</button>
-<button class="secondary" type="button" data-video="8LJija37q30">ਸੰਥਿਆ ਵੀਡੀਓ 6</button>
-<button class="secondary" type="button" data-video="cGC9mLtsZEs">ਸੰਥਿਆ ਵੀਡੀਓ 7</button>
-</div>
-<div id="santhiyaVideoStatus" class="note" role="status">ਵੀਡੀਓ ਦੇਖਣ ਲਈ ਉੱਪਰੋਂ ਕੋਈ ਇੱਕ ਚੁਣੋ ਜੀ।</div>
-<div id="santhiyaVideoWrap" style="display:none;margin-top:14px">
-<div style="position:relative;width:100%;aspect-ratio:16/9;background:#06163c;border-radius:14px;overflow:hidden">
-<iframe id="santhiyaVideoFrame" title="Live Path Santhiya Video Player" src="about:blank" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
-</div></div>
-</section>
 <div style="margin-top:18px;padding:16px;border:1px solid #e5cc88;border-radius:14px;background:#fffdf7">
 <label for="santhiyaAudio">ਚੁਣੀ ਹੋਈ ਸੰਥਿਆ ਦੀ ਆਡੀਓ</label>
 <audio id="santhiyaAudio" controls preload="none" style="width:100%" aria-label="ਸੰਥਿਆ ਆਡੀਓ ਪਲੇਅਰ"></audio>
@@ -91,19 +73,6 @@ const input=document.getElementById("angNumber"),error=document.getElementById("
 const santhiyaSelection=document.getElementById("santhiyaSelection");
 const audioStatus=document.getElementById("audioStatus");
 const santhiyaAudio=document.getElementById("santhiyaAudio");
-const santhiyaVideoWrap=document.getElementById("santhiyaVideoWrap");
-const santhiyaVideoFrame=document.getElementById("santhiyaVideoFrame");
-const santhiyaVideoStatus=document.getElementById("santhiyaVideoStatus");
-document.querySelectorAll("[data-video]").forEach(button=>{
- button.addEventListener("click",()=>{
-  const id=button.dataset.video;
-  santhiyaVideoFrame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id);
-  santhiyaVideoWrap.style.display="block";
-  santhiyaVideoStatus.textContent="ਚੁਣੀ ਗਈ ਵੀਡੀਓ ਹੁਣ ਇਸੇ ਪੇਜ ਦੇ ਅੰਦਰ ਚੱਲੇਗੀ।";
-  document.querySelectorAll("[data-video]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
- });
-});
-
 document.querySelectorAll("[data-santhiya]").forEach(button=>{
  button.addEventListener("click",()=>{
   const selected=button.dataset.santhiya;
