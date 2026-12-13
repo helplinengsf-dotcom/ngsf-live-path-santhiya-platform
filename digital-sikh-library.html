@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06163c">
 <meta name="description" content="Live Path Santhiya Digital Sikh Library — ਗੁਰਬਾਣੀ ਪੋਥੀਆਂ, ਨਿਤਨੇਮ, ਸਿੱਖ ਇਤਿਹਾਸ, ਰਹਿਤਨਾਮੇ ਅਤੇ ਸੰਥਿਆ ਸਮੱਗਰੀ।">
-<title>Digital Sikh Library | Live Path Santhiya</title>
+<title>Digital Sikh Library | #NGSF Live Path Santhiya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +74,7 @@
 <p class="empty" id="empty">ਇਸ ਖੋਜ ਨਾਲ ਕੋਈ ਪੋਥੀ ਨਹੀਂ ਮਿਲੀ। ਹੋਰ ਸ਼ਬਦ ਨਾਲ ਖੋਜੋ ਜੀ।</p>
 <section class="tools"><h2>PDF ਪੜ੍ਹਨ ਵਾਲਾ (Reader)</h2><p>ਆਪਣੀ ਡਿਵਾਈਸ ਤੋਂ PDF ਚੁਣ ਕੇ ਇਸੇ ਪੰਨੇ ਉੱਤੇ ਪੜ੍ਹ ਸਕਦੇ ਹੋ। ਇਹ ਫਾਈਲ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਮੌਜੂਦਾ ਬ੍ਰਾਊਜ਼ਰ ਸੈਸ਼ਨ ਵਿੱਚ ਖੁੱਲ੍ਹੇਗੀ; ਵੈੱਬਸਾਈਟ ਉੱਤੇ ਸਥਾਈ ਤੌਰ ’ਤੇ ਅਪਲੋਡ ਨਹੀਂ ਹੋਵੇਗੀ।</p><div class="toolrow"><input id="pdfFile" type="file" accept="application/pdf,.pdf"><button class="goldbtn" id="openPdf">PDF ਖੋਲ੍ਹੋ</button><button class="goldbtn" id="bookmark">ਇਸ ਪੰਨੇ ਨੂੰ Bookmark ਕਰੋ</button></div><div class="reader" id="reader"><div class="reader-head"><strong id="pdfName">PDF Reader</strong><button id="closePdf">ਬੰਦ ਕਰੋ</button></div><iframe id="pdfFrame" title="PDF Reader"></iframe></div><p id="bookmarkNote" aria-live="polite"></p></section>
 </main>
-<footer><strong>ੴ Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><p>Service · Unity · Humanity</p><p><a href="index.html">ਮੁੱਖ ਪੰਨਾ</a> · <a href="contact-us.html">ਸੰਪਰਕ</a></p><p>© <span id="year"></span> Live Path Santhiya</p></footer>
+<footer><strong>ੴ #NGSF Live Path Santhiya</strong><p>ਗੁਰਬਾਣੀ ਸੰਥਿਆ ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><p>Service · Unity · Humanity</p><p><a href="index.html">ਮੁੱਖ ਪੰਨਾ</a> · <a href="contact-us.html">ਸੰਪਰਕ</a></p><p>© <span id="year"></span> #NGSF Live Path Santhiya</p></footer>
 <script>
 const search=document.getElementById('search'),books=[...document.querySelectorAll('.book')],empty=document.getElementById('empty');
 function filterBooks(){const q=search.value.trim().toLowerCase();let shown=0;books.forEach(b=>{const match=!q||(b.innerText+' '+(b.dataset.search||'')).toLowerCase().includes(q);b.hidden=!match;if(match)shown++});empty.style.display=shown?'none':'block'}
