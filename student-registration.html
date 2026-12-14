@@ -17,6 +17,7 @@ main{max-width:1050px;margin:36px auto;padding:0 18px}.hero{text-align:center;co
 h2,h3{color:var(--navy);margin-top:0}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.tab{border:1px solid var(--gold);border-radius:999px;padding:10px 20px;background:#fff8e7;color:var(--navy);font:inherit;font-weight:800;cursor:pointer}.tab.active{background:linear-gradient(135deg,#f5d982,#d6a938);color:#071b49}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{margin:7px 0}label{display:block;color:var(--navy);font-weight:700;margin-bottom:5px}input,select{width:100%;padding:12px 13px;border:1px solid #d8c38e;border-radius:10px;background:#fffdf8;font:inherit;color:var(--ink)}input:focus,select:focus{outline:2px solid #b8c8e6;border-color:var(--royal)}.full{grid-column:1/-1}.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:999px;padding:12px 23px;background:linear-gradient(135deg,#f5d982,#d6a938);color:#071b49;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.secondary{background:var(--royal);color:#fff}.hint{color:var(--muted);font-size:.9rem}.status{display:none;padding:13px 15px;border-radius:11px;margin:15px 0;background:#eef4ff;color:#18345f;border:1px solid #cbd9ef}.status.show{display:block}.status.error{background:#fff0ee;color:#8c261f;border-color:#efc1bc}.status.success{background:#edf8f0;color:#17613a;border-color:#b7dfc4}
 .verify-box{display:grid;grid-template-columns:1fr 1fr;gap:14px}.verify-option{border:1px solid var(--line);border-radius:14px;padding:18px;background:linear-gradient(145deg,#fff,#fff8e7)}.verify-option strong{display:block;color:var(--navy);font-size:1.05rem}.tag{display:inline-block;margin-top:8px;border:1px solid #e5cc88;border-radius:999px;padding:3px 10px;color:#795d1e;background:#fff4d3;font-size:.8rem;font-weight:700}
+.fee-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.fee-tile{background:#fff8e7;border:1px solid var(--line);border-radius:12px;padding:14px}.fee-tile strong{display:block;color:var(--navy);font-size:1.15rem}.fee-list{padding-left:20px}.fee-list li{margin:8px 0}.fee-muted{color:var(--muted)}@media(max-width:760px){.fee-summary{grid-template-columns:1fr}}
 footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;border-top:2px solid var(--gold);margin-top:55px}footer a{color:#f4d986;text-decoration:none;margin:0 8px}
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;padding:12px 16px}nav{gap:10px 14px}main{margin:22px auto}.brand img{width:46px;height:46px}.form-grid,.verify-box{grid-template-columns:1fr}.full{grid-column:auto}}
 </style>
@@ -50,6 +51,14 @@ footer{background:#030e29;color:#dce4f4;text-align:center;padding:24px 14px;bord
 </div></form><div id="loginStatus" class="status" role="status" aria-live="polite"></div>
 </div>
 </section>
+<section class="panel" id="feePanel" hidden>
+<h2>ਵਿਦਿਆਰਥੀ ਫੀਸ ਖਾਤਾ</h2>
+<p class="hint" id="feeIntro">ਆਪਣੀ ਫੀਸ ਦੀ ਮਿਤੀ ਅਤੇ ਭੁਗਤਾਨ ਵੇਰਵਾ ਇੱਥੇ ਦੇਖੋ।</p>
+<div class="fee-summary" id="feeSummary"></div>
+<h3>ਫੀਸ ਰਿਮਾਈਂਡਰ</h3><ul class="fee-list" id="feeNotifications"><li class="fee-muted">ਹਾਲੇ ਕੋਈ ਰਿਮਾਈਂਡਰ ਨਹੀਂ।</li></ul>
+<h3>ਭੁਗਤਾਨ ਹਿਸਟਰੀ</h3><ul class="fee-list" id="feePayments"><li class="fee-muted">ਹਾਲੇ ਕੋਈ ਭੁਗਤਾਨ ਦਰਜ ਨਹੀਂ।</li></ul>
+<button class="btn secondary" id="refreshFees" type="button">ਫੀਸ ਵੇਰਵਾ ਰਿਫ੍ਰੈਸ਼ ਕਰੋ</button>
+</section>
 <section class="panel">
 <h2>ਪਛਾਣ ਦੀ ਤਸਦੀਕ (Identity Verification)</h2>
 <p class="hint">ਭਾਰਤ ਅਤੇ ਵਿਦੇਸ਼ਾਂ ਦੇ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਵੱਖ-ਵੱਖ ਪਛਾਣ ਤਸਦੀਕ ਦੀ ਸਹੂਲਤ ਯੋਜਿਤ ਹੈ।</p>
@@ -74,8 +83,29 @@ const $=id=>document.getElementById(id);
 function status(id,message,type=""){const el=$(id);el.textContent=message;el.className="status show"+(type?" "+type:"")}
 function saveSession(data){if(data&&data.token){try{localStorage.setItem("lps_live_token",data.token)}catch(e){}}}
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{const view=btn.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b===btn));$("registerView").hidden=view!=="register";$("loginView").hidden=view!=="login"}));
+
+async function loadFees(){
+ const token=localStorage.getItem("lps_live_token");if(!token)return;
+ const panel=$("feePanel");panel.hidden=false;
+ const intro=$("feeIntro"),summary=$("feeSummary"),notes=$("feeNotifications"),payments=$("feePayments");
+ intro.textContent="ਫੀਸ ਵੇਰਵਾ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…";summary.replaceChildren();notes.replaceChildren();payments.replaceChildren();
+ try{
+  const res=await fetch(API+"/api/student/fees",{headers:{Authorization:"Bearer "+token}});
+  const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||"ਫੀਸ ਵੇਰਵਾ ਨਹੀਂ ਮਿਲਿਆ।");
+  if(!data.account){intro.textContent="ਤੁਹਾਡੀ ਫੀਸ ਸੈਟਿੰਗ ਹਾਲੇ ਐਡਮਿਨ ਵੱਲੋਂ ਨਹੀਂ ਬਣਾਈ ਗਈ।";return}
+  intro.textContent="ਤੁਹਾਡਾ ਕੋਰਸ ਅਤੇ ਮਹੀਨਾਵਾਰ ਫੀਸ ਵੇਰਵਾ।";
+  const tiles=[["ਕੋਰਸ",data.account.course_name],["ਮਹੀਨਾਵਾਰ ਫੀਸ","₹"+Number(data.account.monthly_fee).toLocaleString("en-IN")],["ਅਗਲੀ ਫੀਸ ਦੀ ਮਿਤੀ",data.account.next_due_date]];
+  tiles.forEach(([label,value])=>{const d=document.createElement("div");d.className="fee-tile";const l=document.createElement("span");l.className="hint";l.textContent=label;const v=document.createElement("strong");v.textContent=value;d.append(l,v);summary.append(d)});
+  const addRows=(target,items,empty,format)=>{if(!items.length){const li=document.createElement("li");li.className="fee-muted";li.textContent=empty;target.append(li);return}items.forEach(item=>{const li=document.createElement("li");li.textContent=format(item);target.append(li)})};
+  addRows(notes,data.notifications,"ਹਾਲੇ ਕੋਈ ਰਿਮਾਈਂਡਰ ਨਹੀਂ।",n=>n.message+" ("+n.created_at+")");
+  addRows(payments,data.payments,"ਹਾਲੇ ਕੋਈ ਭੁਗਤਾਨ ਦਰਜ ਨਹੀਂ।",p=>"₹"+Number(p.amount).toLocaleString("en-IN")+" · "+p.paid_on+" · "+p.period_month+(p.reference?" · Ref: "+p.reference:""));
+ }catch(err){intro.textContent=err.message}
+}
+$("refreshFees").addEventListener("click",loadFees);
+try{if(localStorage.getItem("lps_live_token"))loadFees()}catch(e){}
+
 async function send(path,form){const response=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});let data={};try{data=await response.json()}catch{}if(!response.ok||!data.ok)throw new Error(data.error||"ਸੇਵਾ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ।");return data}
-$("registerForm").addEventListener("submit",async e=>{e.preventDefault();$("registerBtn").disabled=true;try{const data=await send("/api/student/register",e.currentTarget);saveSession(data);status("registerStatus","ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸਫਲ ਹੋ ਗਈ ਹੈ। ਤੁਹਾਡਾ ਖਾਤਾ Live Classroom ਨਾਲ ਜੁੜ ਗਿਆ ਹੈ।","success");const link=document.createElement("a");link.href="live-class.html";link.className="btn secondary";link.textContent="Live Classroom ਖੋਲ੍ਹੋ";$("registerStatus").append(document.createElement("br"),link);e.currentTarget.reset()}catch(err){status("registerStatus",err.message,"error")}finally{$("registerBtn").disabled=false}});
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{const data=await send("/api/student/login",e.currentTarget);saveSession(data);status("loginStatus","ਲਾਗਇਨ ਸਫਲ ਹੈ। ਤੁਹਾਡਾ ਸੈਸ਼ਨ Live Classroom ਲਈ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ ਹੈ।","success");const link=document.createElement("a");link.href="live-class.html";link.className="btn secondary";link.textContent="Live Classroom ਖੋਲ੍ਹੋ";$("loginStatus").append(document.createElement("br"),link)}catch(err){status("loginStatus",err.message,"error")}finally{$("loginBtn").disabled=false}});
+$("registerForm").addEventListener("submit",async e=>{e.preventDefault();$("registerBtn").disabled=true;try{const data=await send("/api/student/register",e.currentTarget);saveSession(data);status("registerStatus","ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸਫਲ ਹੋ ਗਈ ਹੈ। ਤੁਹਾਡਾ ਖਾਤਾ Live Classroom ਨਾਲ ਜੁੜ ਗਿਆ ਹੈ।","success");await loadFees();const link=document.createElement("a");link.href="live-class.html";link.className="btn secondary";link.textContent="Live Classroom ਖੋਲ੍ਹੋ";$("registerStatus").append(document.createElement("br"),link);e.currentTarget.reset()}catch(err){status("registerStatus",err.message,"error")}finally{$("registerBtn").disabled=false}});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{const data=await send("/api/student/login",e.currentTarget);saveSession(data);status("loginStatus","ਲਾਗਇਨ ਸਫਲ ਹੈ। ਤੁਹਾਡਾ ਸੈਸ਼ਨ Live Classroom ਲਈ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ ਹੈ।","success");await loadFees();const link=document.createElement("a");link.href="live-class.html";link.className="btn secondary";link.textContent="Live Classroom ਖੋਲ੍ਹੋ";$("loginStatus").append(document.createElement("br"),link)}catch(err){status("loginStatus",err.message,"error")}finally{$("loginBtn").disabled=false}});
 </script>
 </body></html>
