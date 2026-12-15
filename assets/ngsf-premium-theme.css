@@ -1,0 +1,30 @@
+/* NGSF Live Path Santhiya — Royal Blue / Black / Gold / Maroon / Yellow theme */
+:root{
+ --navy:#071735;--royal:#123b83;--blue:#1b4d9b;--gold:#d4af37;--gold2:#ffe27a;
+ --cream:#fff9e8;--ink:#171923;--muted:#626575;--line:rgba(212,175,55,.38);
+ --maroon:#800020;--yellow:#ffd700;--shadow:0 18px 48px rgba(3,17,48,.16);
+}
+html{scroll-behavior:smooth}
+body{color:var(--ink)}
+.topbar,header.topbar{background:linear-gradient(110deg,#071735 0%,#123b83 58%,#071735 100%)!important;border-bottom:2px solid var(--gold)!important}
+.brand,.brand-name{color:var(--gold2)!important}
+nav a:hover,nav a:focus{color:var(--yellow)!important}
+.hero{background:radial-gradient(ellipse at 50% 8%,#315fa5 0%,transparent 42%),linear-gradient(135deg,#050b18 0%,#123b83 52%,#071735 100%)!important}
+.hero h1,.contact-panel h2{color:var(--gold2)!important}
+.btn-gold,.button-primary,.primary-btn{background:linear-gradient(135deg,#ffe27a,#d4af37)!important;color:#071735!important;border-color:#ffd700!important}
+.btn-outline{border-color:var(--gold)!important}
+section:nth-of-type(even){background-color:#fff9e8}
+.section-head h2,.card h3,.org-panel h3{color:#123b83}
+.section-head h2:after{background:linear-gradient(90deg,#800020,#d4af37,#ffd700)!important}
+.card,.org-panel,.panel,.content-card{border-color:rgba(128,0,32,.22)!important}
+.card:hover{border-color:var(--gold)!important}
+.symbol,.icon-box{background:linear-gradient(145deg,#fff0b8,#f4d66d)!important;color:#800020!important;border-color:#d4af37!important}
+.steps{background:linear-gradient(135deg,#fff7df,#f3e9dc)!important}
+.number{background:linear-gradient(135deg,#800020,#123b83)!important;border-color:#ffd700!important;color:#fff2a8!important}
+.contact-panel{background:radial-gradient(circle at 90% 0%,#315fa5 0%,transparent 40%),linear-gradient(135deg,#050b18,#123b83 70%,#800020)!important;border:2px solid var(--gold)!important}
+footer{background:linear-gradient(110deg,#03070f,#071735 65%,#30000e)!important;border-top:3px solid var(--gold)!important}
+footer strong,footer a{color:#ffe27a!important}
+button:not(.menu-toggle):not(.santhiya-chat-close){border-color:var(--gold)}
+input:focus,textarea:focus,select:focus{outline-color:var(--maroon)!important;border-color:var(--gold)!important}
+.badge,.notice,.highlight{accent-color:var(--yellow)}
+::selection{background:#ffd700;color:#071735}
