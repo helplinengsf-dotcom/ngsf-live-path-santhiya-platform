@@ -32,9 +32,9 @@ main{max-width:1100px;margin:24px auto;padding:0 18px}.welcome{background:radial
 </div></section>
 
 <section class="section" id="courses"><div class="section-head"><div><h2>ਤੁਰੰਤ ਸਹੂਲਤਾਂ</h2><p class="sub">ਆਪਣੀ ਪੜ੍ਹਾਈ ਨਾਲ ਜੁੜੇ ਰਹੋ</p></div></div><div class="shortcuts">
-<a class="shortcut" href="courses.html"><span class="ico">📖</span>ਮੇਰੇ ਕੋਰਸ<small>ਸਿੱਖਿਆ ਸਮੱਗਰੀ</small></a>
+<a class="shortcut" href="student-courses.html"><span class="ico">📖</span>ਮੇਰੇ ਕੋਰਸ<small>ਸਿੱਖਿਆ ਸਮੱਗਰੀ</small></a>
 <a class="shortcut" href="live-class.html"><span class="ico">🎥</span>Live Classroom<small>ਆਨਲਾਈਨ ਕਲਾਸ</small></a>
-<a class="shortcut" href="#documents"><span class="ico">📄</span>ਦਸਤਾਵੇਜ਼<small>ਮੇਰੇ ਸਰਟੀਫਿਕੇਟ</small></a>
+<a class="shortcut" href="student-documents.html"><span class="ico">📄</span>ਦਸਤਾਵੇਜ਼<small>ਮੇਰੇ ਸਰਟੀਫਿਕੇਟ</small></a>
 <a class="shortcut" href="contact-us.html"><span class="ico">🤝</span>ਸਹਾਇਤਾ<small>ਸੰਪਰਕ ਕਰੋ</small></a>
 </div></section>
 
@@ -47,7 +47,7 @@ main{max-width:1100px;margin:24px auto;padding:0 18px}.welcome{background:radial
 <section class="section" id="profile"><div class="panel profile-panel"><div class="profile-heading"><div class="profile-photo" id="profilePhoto">ੴ</div><div><h2>ਮੇਰੀ ਪ੍ਰੋਫ਼ਾਈਲ</h2><p class="sub">ਤੁਹਾਡੇ ਵਿਦਿਆਰਥੀ ਖਾਤੇ ਦੀ ਜਾਣਕਾਰੀ</p><span class="pill">Verified Student Account</span></div></div><div class="profile-details"><p><strong>ਪੂਰਾ ਨਾਮ:</strong> <span id="profileName">—</span></p><p><strong>ਈਮੇਲ:</strong> <span id="profileEmail">—</span></p><p><strong>ਖਾਤੇ ਦੀ ਕਿਸਮ:</strong> <span>Student</span></p><p><strong>ਵਿਦਿਆਰਥੀ ID:</strong> <span id="profileIdNumber">ਜਾਰੀ ਹੋਣ ਦੀ ਉਡੀਕ</span></p><p><strong>ID Card ਸਥਿਤੀ:</strong> <span id="profileIdStatus">ਜਾਂਚ ਜਾਰੀ ਹੈ</span></p></div><div class="profile-actions"><a href="#student-id" class="btn btn-blue">ਮੇਰਾ ID Card</a><a href="#documents" class="btn">ਮੇਰੇ ਸਰਟੀਫਿਕੇਟ</a><a href="contact-us.html" class="btn">ਸੰਪਰਕ ਕਰੋ</a><button class="btn logout-profile" id="profileLogout" type="button">Logout</button></div><p class="notice">ਨਾਮ, ਈਮੇਲ ਜਾਂ ਫੋਟੋ ਵਿੱਚ ਸੋਧ ਲਈ NGSF ਪ੍ਰਸ਼ਾਸਨ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।</p></div></section>
 <div class="footer">ੴ NGSF Live Path Santhiya · New Granthi Singh Federation International</div>
 </main>
-<nav class="bottom" aria-label="Student navigation"><a class="active" href="#home"><b>⌂</b>Home</a><a href="#courses"><b>▤</b>Courses</a><a href="#documents"><b>▧</b>Documents</a><a href="live-class.html"><b>◉</b>Live Class</a><a href="student-profile.html"><b>♙</b>Profile</a></nav>
+<nav class="bottom" aria-label="Student navigation"><a class="active" href="#home"><b>⌂</b>Home</a><a href="student-courses.html"><b>▤</b>Courses</a><a href="student-documents.html"><b>▧</b>Documents</a><a href="live-class.html"><b>◉</b>Live Class</a><a href="student-profile.html"><b>♙</b>Profile</a></nav>
 <script>
 const API="https://live-path-santhiya-api.helpline-ngsf.workers.dev";
 const token=(()=>{try{return localStorage.getItem("lps_live_token")}catch(e){return null}})();
@@ -64,8 +64,7 @@ const certs=jobs[1].status==="fulfilled"?jobs[1].value.certificates||[]:[];
 const classes=jobs[2].status==="fulfilled"?jobs[2].value.classes||[]:[];const idResult=jobs[3].status==="fulfilled"?jobs[3].value.card:null;
 const idArea=$("studentIdArea");
 if(!idResult){empty(idArea,jobs[3].status==="rejected"?"ID Card ਵੇਰਵਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ Login ਕਰੋ।":"ਹਾਲੇ ਤੁਹਾਡਾ Digital ID Card ਜਾਰੀ ਨਹੀਂ ਹੋਇਆ। ਕਿਰਪਾ ਕਰਕੇ NGSF Admin ਨਾਲ ਸੰਪਰਕ ਕਰੋ।");$("profileIdNumber").textContent="ਹਾਲੇ ਜਾਰੀ ਨਹੀਂ ਹੋਇਆ";$("profileIdStatus").textContent="Pending";}
-else{$("profileIdNumber").textContent=idResult.card_number||"—";$("profileIdStatus").textContent=String(idResult.status||"active").toUpperCase();if(idResult.photo_data){const img=document.createElement("img");img.src=idResult.photo_data;img.alt="ਵਿਦਿਆਰਥੀ ਦੀ ਫੋਟੋ";$("profilePhoto").textContent="";$("profilePhoto").append(img);}}
-else{
+else{$("profileIdNumber").textContent=idResult.card_number||"—";$("profileIdStatus").textContent=String(idResult.status||"active").toUpperCase();if(idResult.photo_data){const img=document.createElement("img");img.src=idResult.photo_data;img.alt="ਵਿਦਿਆਰਥੀ ਦੀ ਫੋਟੋ";$("profilePhoto").textContent="";$("profilePhoto").append(img);}
  idArea.innerHTML="";
  const card=document.createElement("div");card.className="idcard";
  const head=document.createElement("div");head.className="idhead";
