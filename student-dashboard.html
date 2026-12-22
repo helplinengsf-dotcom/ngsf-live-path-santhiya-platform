@@ -13,7 +13,9 @@ main{max-width:1100px;margin:24px auto;padding:0 18px}.welcome{background:radial
 .section{margin-top:24px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}.section h2{margin:0;color:var(--navy);font-size:21px}.sub{color:var(--muted);font-size:13px;margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 8px 22px #06163c0a}.tile{display:flex;align-items:center;gap:13px;min-height:104px}.tile-icon{width:46px;height:46px;flex:none;border-radius:14px;background:#fdf4d9;color:#765719;display:grid;place-items:center;font-size:22px}.tile strong{display:block;color:var(--navy);font-size:20px}.tile span{font-size:13px;color:var(--muted)}
 .shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.shortcut{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--navy);background:white;border:1px solid var(--line);border-radius:16px;padding:17px 12px;text-align:center;font-weight:700}.shortcut .ico{font-size:25px}.shortcut small{color:var(--muted);font-weight:400}
 .docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.doc{border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:12px;align-items:flex-start}.doc-icon{font-size:26px}.doc strong{display:block;color:var(--navy)}.doc small{display:block;color:var(--muted)}.pill{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:30px;background:#edf8f0;color:#17613a;font-size:11px}.empty{color:var(--muted);background:#fff;border:1px dashed #d8c99f;border-radius:14px;padding:18px;text-align:center}
-.class-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.class-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.class-card h3{margin:0;color:var(--navy);font-size:17px}.class-card p{color:var(--muted);font-size:13px;margin:5px 0}.btn{display:inline-block;background:linear-gradient(135deg,#f5d982,#d6a938);color:#071b49;text-decoration:none;border:0;border-radius:30px;padding:9px 15px;font:inherit;font-weight:800;cursor:pointer}.btn-blue{background:var(--blue);color:white}.notice{font-size:13px;color:var(--muted);margin-top:12px}.status{margin-top:12px;color:var(--muted);font-size:13px}.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 20px #06163c12;display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));}.bottom a{flex:1;max-width:150px;text-align:center;text-decoration:none;color:#69758b;font-size:11px;padding:4px}.bottom a b{display:block;font-size:21px;font-weight:500}.bottom a.active{color:#3f2bb8}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px 8px}
+.class-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.idcard{position:relative;overflow:hidden;background:linear-gradient(120deg,#06163c,#123779 72%,#681d35);color:white;border:2px solid var(--gold);border-radius:19px;padding:18px;box-shadow:0 12px 28px #06163c20;max-width:620px}.idhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e4bd5970;padding-bottom:12px;gap:10px}.idhead strong{color:#f8e5a4}.idbody{display:flex;align-items:center;gap:16px;padding:17px 0}.idphoto{width:88px;height:105px;object-fit:cover;border:2px solid var(--gold);border-radius:10px;background:#ffffff20}.idmeta{min-width:0}.idmeta h3{color:#fff;margin:0 0 6px;font-size:20px}.idmeta p{margin:3px 0;color:#e5eaf5;font-size:12px;overflow-wrap:anywhere}.idqr{margin-left:auto;background:#fff;border-radius:8px;padding:7px;min-width:94px;min-height:94px;display:grid;place-items:center}.idqr img{max-width:80px}.idfoot{border-top:1px solid #e4bd5970;padding-top:9px;display:flex;justify-content:space-between;gap:8px;color:#f8e5a4;font-size:11px}.idactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media print{body{background:#fff;padding:0}.topbar,main>section:not(#student-id),.bottom,.footer,.idactions{display:none!important}main{margin:0;padding:20px}.section#student-id{display:block!important}.idcard{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none;margin:auto}}.class-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.class-card h3{margin:0;color:var(--navy);font-size:17px}.class-card p{color:var(--muted);font-size:13px;margin:5px 0}.btn{display:inline-block;background:linear-gradient(135deg,#f5d982,#d6a938);color:#071b49;text-decoration:none;border:0;border-radius:30px;padding:9px 15px;font:inherit;font-weight:800;cursor:pointer}.btn-blue{background:var(--blue);color:white}.notice{font-size:13px;color:var(--muted);margin-top:12px}.status{margin-top:12px;color:var(--muted);font-size:13px}.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 20px #06163c12;display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));}.bottom a{flex:1;max-width:150px;text-align:center;text-decoration:none;color:#69758b;font-size:11px;padding:4px}.bottom a b{display:block;font-size:21px;font-weight:500}.bottom a.active{color:#3f2bb8}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px 8px}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome{align-items:flex-start;flex-direction:column}.profile{min-width:0}.docs,.class-list{grid-template-columns:1fr}.topbar{padding:12px 15px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.logout{padding:6px 10px;font-size:12px}}
 </style>
@@ -36,6 +38,8 @@ main{max-width:1100px;margin:24px auto;padding:0 18px}.welcome{background:radial
 <a class="shortcut" href="contact-us.html"><span class="ico">🤝</span>ਸਹਾਇਤਾ<small>ਸੰਪਰਕ ਕਰੋ</small></a>
 </div></section>
 
+<section class="section" id="student-id"><div class="section-head"><div><h2>ਮੇਰਾ ਡਿਜੀਟਲ ਵਿਦਿਆਰਥੀ ID ਕਾਰਡ</h2><p class="sub">QR ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਕਾਰਡ ਦੀ ਸਥਿਤੀ Verify ਕਰੋ</p></div></div><div id="studentIdArea" class="panel"><div class="empty">ਤੁਹਾਡਾ ID Card ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</div></div></section>
+
 <section class="section" id="documents"><div class="section-head"><div><h2>ਜਾਰੀ ਕੀਤੇ ਸਰਟੀਫਿਕੇਟ</h2><p class="sub">ਤੁਹਾਡੇ ਈਮੇਲ ਨਾਲ ਜੁੜੇ ਅਧਿਕਾਰਤ NGSF ਸਰਟੀਫਿਕੇਟ</p></div></div><div id="certificates" class="docs"><div class="empty">ਸਰਟੀਫਿਕੇਟ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…</div></div><p class="notice">DigiLocker ਨਾਲ ਸਿੱਧੀ ਦਸਤਾਵੇਜ਼ ਸਾਂਝੇਦਾਰੀ/ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਵੱਖਰੀ ਅਧਿਕਾਰਤ ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ ਹੀ ਚਾਲੂ ਹੋਵੇਗੀ।</p></section>
 
 <section class="section" id="classes"><div class="section-head"><div><h2>Live ਅਤੇ ਆਉਣ ਵਾਲੀਆਂ ਕਲਾਸਾਂ</h2><p class="sub">ਅਧਿਆਪਕਾਂ ਵੱਲੋਂ ਉਪਲਬਧ ਕਰਵਾਈਆਂ ਕਲਾਸਾਂ</p></div><a class="btn btn-blue" href="live-class.html">Live Class</a></div><div id="classList" class="class-list"><div class="empty">ਕਲਾਸਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</div></div></section>
@@ -57,7 +61,38 @@ function empty(el,msg){el.innerHTML="";const d=document.createElement("div");d.c
 async function load(){const jobs=await Promise.allSettled([api("/api/student/fees"),api("/api/student/certificates"),api("/api/classes")]);
 const fees=jobs[0].status==="fulfilled"?jobs[0].value:null;
 const certs=jobs[1].status==="fulfilled"?jobs[1].value.certificates||[]:[];
-const classes=jobs[2].status==="fulfilled"?jobs[2].value.classes||[]:[];
+const classes=jobs[2].status==="fulfilled"?jobs[2].value.classes||[]:[];const idResult=jobs[3].status==="fulfilled"?jobs[3].value.card:null;
+const idArea=$("studentIdArea");
+if(!idResult){empty(idArea,jobs[3].status==="rejected"?"ID Card ਵੇਰਵਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ Login ਕਰੋ।":"ਹਾਲੇ ਤੁਹਾਡਾ Digital ID Card ਜਾਰੀ ਨਹੀਂ ਹੋਇਆ। ਕਿਰਪਾ ਕਰਕੇ NGSF Admin ਨਾਲ ਸੰਪਰਕ ਕਰੋ।");}
+else{
+ idArea.innerHTML="";
+ const card=document.createElement("div");card.className="idcard";
+ const head=document.createElement("div");head.className="idhead";
+ const org=document.createElement("strong");org.textContent="ੴ NGSF LIVE PATH SANTHIYA";
+ const type=document.createElement("span");type.textContent="STUDENT ID";
+ head.append(org,type);
+ const body=document.createElement("div");body.className="idbody";
+ const photo=document.createElement("div");
+ if(idResult.photo_data){const img=document.createElement("img");img.className="idphoto";img.src=idResult.photo_data;img.alt="Student photo";photo.append(img)}else{photo.className="idphoto";photo.style.display="grid";photo.style.placeItems="center";photo.style.fontSize="30px";photo.textContent="ੴ"}
+ const meta=document.createElement("div");meta.className="idmeta";
+ const nm=document.createElement("h3");nm.textContent=idResult.person_name;
+ const number=document.createElement("p");number.textContent="ID: "+idResult.card_number;
+ const designation=document.createElement("p");designation.textContent="Designation: "+(idResult.designation||"Student");
+ const validity=document.createElement("p");validity.textContent="Valid: "+(idResult.valid_until||"As per NGSF policy");
+ meta.append(nm,number,designation,validity);
+ const qr=document.createElement("div");qr.className="idqr";qr.id="studentIdQr";
+ body.append(photo,meta,qr);
+ const foot=document.createElement("div");foot.className="idfoot";
+ const issued=document.createElement("span");issued.textContent="Issued: "+(idResult.issued_at||"NGSF");
+ const status=document.createElement("span");status.textContent=String(idResult.status||"active").toUpperCase();
+ foot.append(issued,status);card.append(head,body,foot);idArea.append(card);
+ const verifyUrl=location.origin+"/verify-id.html?number="+encodeURIComponent(idResult.card_number);
+ if(window.QRCode)new QRCode(qr,{text:verifyUrl,width:80,height:80,correctLevel:QRCode.CorrectLevel.M});else qr.textContent="QR";
+ const actions=document.createElement("div");actions.className="idactions";
+ const print=document.createElement("button");print.className="btn";print.type="button";print.textContent="Download / Print ID";print.addEventListener("click",()=>window.print());
+ const verify=document.createElement("a");verify.className="btn btn-blue";verify.href=verifyUrl;verify.target="_blank";verify.rel="noopener";verify.textContent="Verify ID";
+ actions.append(print,verify);idArea.append(actions);
+}
 $("courseCount").textContent=classes.length;$("certCount").textContent=certs.length;
 $("feeAmount").textContent=fees&&fees.account?"₹"+Number(fees.account.monthly_fee).toLocaleString("en-IN"):"—";
 const certBox=$("certificates");if(!certs.length)empty(certBox,jobs[1].status==="rejected"?"ਸਰਟੀਫਿਕੇਟ ਵੇਰਵਾ ਇਸ ਵੇਲੇ ਨਹੀਂ ਮਿਲ ਰਿਹਾ।":"ਹਾਲੇ ਤੁਹਾਡੇ ਖਾਤੇ ਲਈ ਕੋਈ ਸਰਟੀਫਿਕੇਟ ਜਾਰੀ ਨਹੀਂ ਹੋਇਆ।");else{certBox.innerHTML="";certs.forEach(c=>{const card=document.createElement("article");card.className="doc";const icon=document.createElement("div");icon.className="doc-icon";icon.textContent="🏅";const body=document.createElement("div");const title=document.createElement("strong");title.textContent=c.course_name||"NGSF Certificate";const line=document.createElement("small");line.textContent=(c.certificate_no||"")+" · "+(c.issued_on||"");const state=document.createElement("span");state.className="pill";state.textContent=c.status==="active"?"Active":"Revoked";body.append(title,line,state);card.append(icon,body);certBox.append(card)})}
