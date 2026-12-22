@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06163c"><title>Verify Student ID | NGSF Live Path Santhiya"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;padding:22px;background:#f7f4e9;color:#17233d;font-family:"Noto Sans Gurmukhi",sans-serif}.wrap{max-width:650px;margin:35px auto}.head{background:linear-gradient(120deg,#06163c,#123779);color:#f8e5a4;border:2px solid #e4bd59;border-radius:20px;padding:24px;text-align:center}.head h1{margin:0;font-size:24px}.head p{margin:5px 0 0;color:#fff;font-size:13px}.panel{margin-top:18px;background:#fff;border:1px solid #e8d8ac;border-radius:18px;padding:24px;box-shadow:0 12px 30px #06163c12}.status{padding:14px;border-radius:12px;background:#f4f6fa;color:#526078;text-align:center}.status.ok{background:#edf8f0;color:#17613a}.status.bad{background:#fff0f0;color:#9b2525}.row{padding:12px 0;border-bottom:1px solid #eee7d8}.row small{display:block;color:#78849a}.row strong{display:block;color:#06163c;overflow-wrap:anywhere}.foot{text-align:center;color:#78849a;font-size:12px;margin-top:20px}
+</style></head><body><main class="wrap"><header class="head"><h1>ੴ NGSF LIVE PATH SANTHIYA</h1><p>Student Identity Verification · ਵਿਦਿਆਰਥੀ ਪਛਾਣ ਦੀ ਪੁਸ਼ਟੀ</p></header><section class="panel"><h2>Student ID Verification</h2><div id="result" class="status">ID Card ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</div><div id="details"></div></section><p class="foot">New Granthi Singh Federation · Service · Unity · Humanity</p></main><script>
+const API="https://live-path-santhiya-api.helpline-ngsf.workers.dev";
+const number=new URLSearchParams(location.search).get("number")||"";
+const result=document.getElementById("result"),details=document.getElementById("details");
+function row(label,value){const d=document.createElement("div");d.className="row";const s=document.createElement("small");s.textContent=label;const b=document.createElement("strong");b.textContent=value||"—";d.append(s,b);details.append(d)}
+(async()=>{if(!number){result.className="status bad";result.textContent="ID Number ਨਹੀਂ ਦਿੱਤਾ ਗਿਆ।";return}
+try{const res=await fetch(API+"/api/id-cards/verify?number="+encodeURIComponent(number));const data=await res.json();if(!res.ok||!data.ok||!data.card)throw new Error(data.error||"ID Card ਨਹੀਂ ਮਿਲਿਆ");
+const c=data.card;const valid=c.status==="active"&&(!c.valid_until||c.valid_until>=new Date().toISOString().slice(0,10));
+result.className="status "+(valid?"ok":"bad");result.textContent=valid?"✓ VERIFIED — Active Student ID":"⚠ ID Card inactive, revoked ਜਾਂ expired ਹੈ";
+row("ID Number",c.card_number);row("Name",c.person_name);row("Category",c.person_type==="student"?"Student":c.person_type);row("Designation",c.designation);row("Issue Date",c.issued_at);row("Valid Until",c.valid_until||"As per NGSF policy");row("Status",c.status);
+}catch(e){result.className="status bad";result.textContent=e.message||"Verification ਨਹੀਂ ਹੋ ਸਕੀ।"} })();
+</script></body></html>
