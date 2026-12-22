@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06163c">
+<title>Student Dashboard | NGSF Live Path Santhiya</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06163c;--blue:#123779;--gold:#e4bd59;--gold2:#f8e5a4;--maroon:#681d35;--ink:#17233d;--muted:#71809a;--cream:#f7f4e9;--line:#e9dfc5;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans Gurmukhi",sans-serif;line-height:1.65;padding-bottom:88px}
+.topbar{background:linear-gradient(115deg,#04102e,#123779);color:white;border-bottom:3px solid var(--gold);padding:15px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{display:flex;align-items:center;gap:11px;color:var(--gold2);font-weight:800;text-decoration:none}.brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:#ffffff12}.brand small{display:block;color:#e7edf9;font-size:10px;letter-spacing:1px}.top-actions{display:flex;align-items:center;gap:10px}.logout{border:1px solid #ffffff70;border-radius:30px;background:#ffffff12;color:white;padding:8px 14px;font:inherit;cursor:pointer}
+main{max-width:1100px;margin:24px auto;padding:0 18px}.welcome{background:radial-gradient(circle at 90% 0%,#315995,transparent 40%),linear-gradient(120deg,var(--navy),var(--blue));color:white;border:1px solid var(--gold);border-radius:23px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 15px 35px #06163c18}.welcome h1{margin:0;color:var(--gold2);font-size:clamp(23px,4vw,34px)}.welcome p{margin:6px 0 0;color:#e7edf9}.profile{display:flex;align-items:center;gap:12px;min-width:185px}.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f8e5a4,#d6a938);color:var(--navy);display:grid;place-items:center;font-size:25px;font-weight:800;border:3px solid #fff8}.profile strong{display:block}.profile small{color:#e7edf9;word-break:break-word}
+.section{margin-top:24px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}.section h2{margin:0;color:var(--navy);font-size:21px}.sub{color:var(--muted);font-size:13px;margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 8px 22px #06163c0a}.tile{display:flex;align-items:center;gap:13px;min-height:104px}.tile-icon{width:46px;height:46px;flex:none;border-radius:14px;background:#fdf4d9;color:#765719;display:grid;place-items:center;font-size:22px}.tile strong{display:block;color:var(--navy);font-size:20px}.tile span{font-size:13px;color:var(--muted)}
+.shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.shortcut{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--navy);background:white;border:1px solid var(--line);border-radius:16px;padding:17px 12px;text-align:center;font-weight:700}.shortcut .ico{font-size:25px}.shortcut small{color:var(--muted);font-weight:400}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.doc{border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:12px;align-items:flex-start}.doc-icon{font-size:26px}.doc strong{display:block;color:var(--navy)}.doc small{display:block;color:var(--muted)}.pill{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:30px;background:#edf8f0;color:#17613a;font-size:11px}.empty{color:var(--muted);background:#fff;border:1px dashed #d8c99f;border-radius:14px;padding:18px;text-align:center}
+.class-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.class-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.class-card h3{margin:0;color:var(--navy);font-size:17px}.class-card p{color:var(--muted);font-size:13px;margin:5px 0}.btn{display:inline-block;background:linear-gradient(135deg,#f5d982,#d6a938);color:#071b49;text-decoration:none;border:0;border-radius:30px;padding:9px 15px;font:inherit;font-weight:800;cursor:pointer}.btn-blue{background:var(--blue);color:white}.notice{font-size:13px;color:var(--muted);margin-top:12px}.status{margin-top:12px;color:var(--muted);font-size:13px}.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 20px #06163c12;display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));}.bottom a{flex:1;max-width:150px;text-align:center;text-decoration:none;color:#69758b;font-size:11px;padding:4px}.bottom a b{display:block;font-size:21px;font-weight:500}.bottom a.active{color:#3f2bb8}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px 8px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome{align-items:flex-start;flex-direction:column}.profile{min-width:0}.docs,.class-list{grid-template-columns:1fr}.topbar{padding:12px 15px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.logout{padding:6px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">ੴ</span><span>LIVE PATH SANTHIYA<small>GURBANI · SHRADDHA · SEVA</small></span></a><div class="top-actions"><button class="logout" id="logoutBtn" type="button">Logout ↗</button></div></header>
+<main>
+<section class="welcome" id="home"><div><h1>ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ!</h1><p>ਜੀ ਆਇਆਂ ਨੂੰ, ਤੁਹਾਡੇ ਵਿਦਿਆਰਥੀ ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ।</p><p style="font-size:12px;opacity:.8">Gurbani · Shraddha · Seva</p></div><div class="profile"><div class="avatar" id="avatar">ੴ</div><div><strong id="studentName">ਵਿਦਿਆਰਥੀ ਜੀ</strong><small id="studentEmail">ਤੁਹਾਡਾ ਖਾਤਾ</small></div></div></section>
+
+<section class="section" aria-label="Student overview"><div class="section-head"><div><h2>ਮੇਰਾ ਸਿੱਖਿਆ ਖਾਤਾ</h2><p class="sub">ਤੁਹਾਡੀ ਪੜ੍ਹਾਈ ਅਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਇੱਕ ਝਲਕ</p></div></div><div class="grid">
+<div class="tile"><div class="tile-icon">📚</div><div><strong id="courseCount">—</strong><span>ਉਪਲਬਧ ਕਲਾਸਾਂ</span></div></div>
+<div class="tile"><div class="tile-icon">🏅</div><div><strong id="certCount">—</strong><span>ਜਾਰੀ ਸਰਟੀਫਿਕੇਟ</span></div></div>
+<div class="tile"><div class="tile-icon">💳</div><div><strong id="feeAmount">—</strong><span>ਮਹੀਨਾਵਾਰ ਫੀਸ</span></div></div>
+</div></section>
+
+<section class="section" id="courses"><div class="section-head"><div><h2>ਤੁਰੰਤ ਸਹੂਲਤਾਂ</h2><p class="sub">ਆਪਣੀ ਪੜ੍ਹਾਈ ਨਾਲ ਜੁੜੇ ਰਹੋ</p></div></div><div class="shortcuts">
+<a class="shortcut" href="courses.html"><span class="ico">📖</span>ਮੇਰੇ ਕੋਰਸ<small>ਸਿੱਖਿਆ ਸਮੱਗਰੀ</small></a>
+<a class="shortcut" href="live-class.html"><span class="ico">🎥</span>Live Classroom<small>ਆਨਲਾਈਨ ਕਲਾਸ</small></a>
+<a class="shortcut" href="#documents"><span class="ico">📄</span>ਦਸਤਾਵੇਜ਼<small>ਮੇਰੇ ਸਰਟੀਫਿਕੇਟ</small></a>
+<a class="shortcut" href="contact-us.html"><span class="ico">🤝</span>ਸਹਾਇਤਾ<small>ਸੰਪਰਕ ਕਰੋ</small></a>
+</div></section>
+
+<section class="section" id="documents"><div class="section-head"><div><h2>ਜਾਰੀ ਕੀਤੇ ਸਰਟੀਫਿਕੇਟ</h2><p class="sub">ਤੁਹਾਡੇ ਈਮੇਲ ਨਾਲ ਜੁੜੇ ਅਧਿਕਾਰਤ NGSF ਸਰਟੀਫਿਕੇਟ</p></div></div><div id="certificates" class="docs"><div class="empty">ਸਰਟੀਫਿਕੇਟ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…</div></div><p class="notice">DigiLocker ਨਾਲ ਸਿੱਧੀ ਦਸਤਾਵੇਜ਼ ਸਾਂਝੇਦਾਰੀ/ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਵੱਖਰੀ ਅਧਿਕਾਰਤ ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ ਹੀ ਚਾਲੂ ਹੋਵੇਗੀ।</p></section>
+
+<section class="section" id="classes"><div class="section-head"><div><h2>Live ਅਤੇ ਆਉਣ ਵਾਲੀਆਂ ਕਲਾਸਾਂ</h2><p class="sub">ਅਧਿਆਪਕਾਂ ਵੱਲੋਂ ਉਪਲਬਧ ਕਰਵਾਈਆਂ ਕਲਾਸਾਂ</p></div><a class="btn btn-blue" href="live-class.html">Live Class</a></div><div id="classList" class="class-list"><div class="empty">ਕਲਾਸਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</div></div></section>
+
+<section class="section" id="profile"><div class="panel"><h2>ਵਿਦਿਆਰਥੀ ਪ੍ਰੋਫ਼ਾਈਲ</h2><p><strong>ਨਾਮ:</strong> <span id="profileName">—</span></p><p><strong>ਈਮੇਲ:</strong> <span id="profileEmail">—</span></p><p><strong>ਖਾਤੇ ਦੀ ਕਿਸਮ:</strong> Student</p><p class="notice">ਆਪਣੇ ਨਾਮ ਜਾਂ ਈਮੇਲ ਵਿੱਚ ਸੋਧ ਲਈ NGSF ਪ੍ਰਸ਼ਾਸਨ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।</p><a href="contact-us.html" class="btn">ਸੰਪਰਕ ਕਰੋ</a></div></section>
+<div class="footer">ੴ NGSF Live Path Santhiya · New Granthi Singh Federation International</div>
+</main>
+<nav class="bottom" aria-label="Student navigation"><a class="active" href="#home"><b>⌂</b>Home</a><a href="#courses"><b>▤</b>Courses</a><a href="#documents"><b>▧</b>Documents</a><a href="live-class.html"><b>◉</b>Live Class</a><a href="#profile"><b>♙</b>Profile</a></nav>
+<script>
+const API="https://live-path-santhiya-api.helpline-ngsf.workers.dev";
+const token=(()=>{try{return localStorage.getItem("lps_live_token")}catch(e){return null}})();
+let actor={};try{actor=JSON.parse(localStorage.getItem("lps_student_actor")||"{}")}catch(e){}
+if(!token){location.replace("student-registration.html")}
+const $=id=>document.getElementById(id);
+const name=actor.full_name||"ਵਿਦਿਆਰਥੀ ਜੀ",email=actor.email||"";
+$("studentName").textContent=name;$("studentEmail").textContent=email||"Student Account";$("profileName").textContent=name;$("profileEmail").textContent=email||"ਮੌਜੂਦਾ Login Session";$("avatar").textContent=(name.trim()[0]||"ੴ").toUpperCase();
+async function api(path){const r=await fetch(API+path,{headers:{Authorization:"Bearer "+token}});let d={};try{d=await r.json()}catch(e){}if(r.status===401){try{localStorage.removeItem("lps_live_token");localStorage.removeItem("lps_student_actor")}catch(e){}location.replace("student-registration.html");throw new Error("ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ Login ਕਰੋ।")}if(!r.ok||!d.ok)throw new Error(d.error||"ਡਾਟਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ");return d}
+function empty(el,msg){el.innerHTML="";const d=document.createElement("div");d.className="empty";d.textContent=msg;el.append(d)}
+async function load(){const jobs=await Promise.allSettled([api("/api/student/fees"),api("/api/student/certificates"),api("/api/classes")]);
+const fees=jobs[0].status==="fulfilled"?jobs[0].value:null;
+const certs=jobs[1].status==="fulfilled"?jobs[1].value.certificates||[]:[];
+const classes=jobs[2].status==="fulfilled"?jobs[2].value.classes||[]:[];
+$("courseCount").textContent=classes.length;$("certCount").textContent=certs.length;
+$("feeAmount").textContent=fees&&fees.account?"₹"+Number(fees.account.monthly_fee).toLocaleString("en-IN"):"—";
+const certBox=$("certificates");if(!certs.length)empty(certBox,jobs[1].status==="rejected"?"ਸਰਟੀਫਿਕੇਟ ਵੇਰਵਾ ਇਸ ਵੇਲੇ ਨਹੀਂ ਮਿਲ ਰਿਹਾ।":"ਹਾਲੇ ਤੁਹਾਡੇ ਖਾਤੇ ਲਈ ਕੋਈ ਸਰਟੀਫਿਕੇਟ ਜਾਰੀ ਨਹੀਂ ਹੋਇਆ।");else{certBox.innerHTML="";certs.forEach(c=>{const card=document.createElement("article");card.className="doc";const icon=document.createElement("div");icon.className="doc-icon";icon.textContent="🏅";const body=document.createElement("div");const title=document.createElement("strong");title.textContent=c.course_name||"NGSF Certificate";const line=document.createElement("small");line.textContent=(c.certificate_no||"")+" · "+(c.issued_on||"");const state=document.createElement("span");state.className="pill";state.textContent=c.status==="active"?"Active":"Revoked";body.append(title,line,state);card.append(icon,body);certBox.append(card)})}
+const classBox=$("classList");if(!classes.length)empty(classBox,jobs[2].status==="rejected"?"ਕਲਾਸਾਂ ਦਾ ਵੇਰਵਾ ਇਸ ਵੇਲੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।":"ਹਾਲੇ ਕੋਈ Scheduled ਜਾਂ Live ਕਲਾਸ ਉਪਲਬਧ ਨਹੀਂ।");else{classBox.innerHTML="";classes.forEach(c=>{const card=document.createElement("article");card.className="class-card";const h=document.createElement("h3");h.textContent=c.title||"Gurbani Santhiya Class";const p=document.createElement("p");p.textContent=(c.teacher_name?"ਅਧਿਆਪਕ: "+c.teacher_name+" · ":"")+(c.description||"");const s=document.createElement("span");s.className="pill";s.textContent=c.status==="live"?"LIVE":"Scheduled";const a=document.createElement("a");a.className="btn btn-blue";a.href="live-class.html";a.textContent="ਕਲਾਸ ਖੋਲ੍ਹੋ";card.append(h,p,s,document.createElement("br"),a);classBox.append(card)})}
+if(jobs[0].status==="rejected")$("feeAmount").textContent="—";
+}
+$("logoutBtn").addEventListener("click",()=>{try{localStorage.removeItem("lps_live_token");localStorage.removeItem("lps_student_actor")}catch(e){}location.replace("student-registration.html")});
+load().catch(e=>{if(e.message)console.warn(e.message)});
+</script>
+</body></html>
