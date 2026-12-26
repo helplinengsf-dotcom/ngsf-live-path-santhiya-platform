@@ -1,47 +1,7 @@
 <!DOCTYPE html>
-<html lang="pa">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ਸੰਥਿਆ ਵੀਡੀਓ ਲਾਇਬ੍ਰੇਰੀ | Live Path Santhiya</title>
-<style>
-:root{--navy:#071b49;--blue:#123b82;--gold:#d8b45a;--cream:#fffaf0}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Gurmukhi",sans-serif;background:linear-gradient(145deg,#06163b,#102e69);color:#fff;min-height:100vh}
-header{padding:24px 16px;text-align:center;border-bottom:1px solid #d8b45a;background:#071638}
-h1{color:#f0d58b;margin:8px 0;font-size:clamp(24px,5vw,36px)}header p{margin:6px;color:#e8e3d4}
-main{max-width:950px;margin:24px auto;padding:0 14px 40px}
-.panel{background:#fffaf0;color:#13264b;border:1px solid #d8b45a;border-radius:18px;padding:18px;box-shadow:0 12px 30px #0003}
-.intro{text-align:center;line-height:1.7}
-.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
-button{width:100%;padding:14px 12px;border:1px solid #d8b45a;border-radius:12px;background:#0c2a63;color:#fff;font-size:16px;cursor:pointer;min-height:54px}
-button:focus,button[aria-pressed=true]{outline:3px solid #d8b45a;background:#17478e}
-.status{padding:12px;background:#f2ead7;border-radius:10px;margin:12px 0}
-.player{display:none;position:relative;width:100%;aspect-ratio:16/9;background:#06163c;border-radius:14px;overflow:hidden}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-a{color:#f0d58b}footer{text-align:center;color:#eee;padding:20px}
-</style></head>
-<body>
-<header><h1>ਸੰਥਿਆ ਵੀਡੀਓ ਲਾਇਬ੍ਰੇਰੀ</h1><p>Live Path Santhiya Platform</p></header>
-<main><section class="panel">
-<p class="intro">ਆਪਣੀ ਪਸੰਦ ਦੀ ਸੰਥਿਆ ਵੀਡੀਓ ਚੁਣੋ ਜੀ। ਵੀਡੀਓ ਇਸੇ ਵੈੱਬਸਾਈਟ ਦੇ ਪੇਜ ਵਿੱਚ ਚੱਲੇਗੀ।</p>
-<div class="videos">
-<button type="button" data-video="bRPmaF-l6g8">ਗਿਆਨੀ ਜਗਤਾਰ ਸਿੰਘ ਜਾਚਕ ਜੀ — ਅੰਗ 1–13</button>
-<button type="button" data-video="AeNEFTk8DJk">ਸੰਥਿਆ ਵੀਡੀਓ 2</button>
-<button type="button" data-video="mpQDgiyEzqE">ਸੰਥਿਆ ਵੀਡੀਓ 3</button>
-<button type="button" data-video="AW5EsWx1SwQ">ਸੰਥਿਆ ਵੀਡੀਓ 4</button>
-<button type="button" data-video="sVZK_2pRi5w">ਸੰਥਿਆ ਵੀਡੀਓ 5</button>
-<button type="button" data-video="8LJija37q30">ਸੰਥਿਆ ਵੀਡੀਓ 6</button>
-<button type="button" data-video="cGC9mLtsZEs">ਸੰਥਿਆ ਵੀਡੀਓ 7</button>
-<button type="button" data-video="K-pbcIs2dok">ਸੰਥਿਆ ਵੀਡੀਓ 8</button>
-</div>
-<div class="status" id="status" role="status">ਵੀਡੀਓ ਦੇਖਣ ਲਈ ਉੱਪਰੋਂ ਕੋਈ ਇੱਕ ਚੁਣੋ ਜੀ।</div>
-<div class="player" id="player"><iframe id="frame" title="Santhiya Video Player" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
-
-</section></main><footer>Live Path Santhiya Platform</footer>
-<script>
-const frame=document.getElementById("frame"),player=document.getElementById("player"),status=document.getElementById("status");
-document.querySelectorAll("[data-video]").forEach(button=>button.addEventListener("click",()=>{
-frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(button.dataset.video);
-player.style.display="block";status.textContent="ਚੁਣੀ ਗਈ ਵੀਡੀਓ ਹੇਠਾਂ ਚੱਲੇਗੀ।";
-document.querySelectorAll("[data-video]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-}));
-</script></body></html>
+<html lang="pa"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071735"><title>ਸੰਥਿਆ ਵੀਡੀਓ ਲਾਇਬ੍ਰੇਰੀ | Live Path Santhiya</title>
+<style>:root{--navy:#071735;--blue:#123b83;--gold:#d4af37;--gold2:#ffe27a}*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Gurmukhi",sans-serif;background:linear-gradient(145deg,#03070f,#123b83 58%,#071735);color:#fff;min-height:100vh}header{padding:25px 16px;text-align:center;border-bottom:2px solid var(--gold);background:#071735}h1{color:var(--gold2);margin:8px 0;font-size:clamp(24px,5vw,36px)}header p{margin:6px;color:#e8e3d4}main{max-width:1050px;margin:24px auto;padding:0 14px 40px}.panel{background:#fffaf0;color:#13264b;border:1px solid var(--gold);border-radius:18px;padding:clamp(16px,3vw,24px);box-shadow:0 12px 30px #0003;margin-bottom:18px}.intro{text-align:center;line-height:1.7}.channel-head{text-align:center}.channel-head h2{color:#123b83;margin:0 0 6px}.channel-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}.action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;padding:11px 20px;font-weight:800;border:1px solid var(--gold);background:linear-gradient(135deg,#ffe27a,#d4af37);color:#071735}.action.secondary{background:#071735;color:#ffe27a}.player{position:relative;width:100%;aspect-ratio:16/9;background:#06163c;border-radius:14px;overflow:hidden;margin-top:12px}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}button{width:100%;padding:14px 12px;border:1px solid var(--gold);border-radius:12px;background:#0c2a63;color:#fff;font-size:16px;cursor:pointer;min-height:54px}button:focus,button[aria-pressed=true]{outline:3px solid var(--gold);background:#17478e}.status{padding:12px;background:#f2ead7;border-radius:10px;margin:12px 0}a{color:#123b83}footer{text-align:center;color:#eee;padding:20px;border-top:1px solid var(--gold)}@media(max-width:600px){.action{width:100%}}</style></head>
+<body><header><h1>ਸੰਥਿਆ ਵੀਡੀਓ ਲਾਇਬ੍ਰੇਰੀ</h1><p>Live Path Santhiya Platform</p></header><main>
+<section class="panel channel-head"><h2>ੴ Official YouTube Channel</h2><p>New Granthi Singh Federation — Live Gurbani, Santhiya Videos ਅਤੇ ਗੁਰਮਤਿ ਸਿੱਖਿਆ</p><div class="channel-actions"><a class="action" href="https://www.youtube.com/channel/UC3a91CFHAkUnXJ6CEZ7HPEw?sub_confirmation=1" target="_blank" rel="noopener noreferrer">▶ Subscribe Channel</a><a class="action secondary" href="https://www.youtube.com/channel/UC3a91CFHAkUnXJ6CEZ7HPEw" target="_blank" rel="noopener noreferrer">YouTube Channel ਖੋਲ੍ਹੋ</a></div><div class="player"><iframe title="Latest videos from New Granthi Singh Federation YouTube channel" src="https://www.youtube-nocookie.com/embed/videoseries?list=UU3a91CFHAkUnXJ6CEZ7HPEw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div><p class="intro">ਚੈਨਲ ਦੀਆਂ ਨਵੀਆਂ ਵੀਡੀਓਜ਼ ਇੱਥੇ ਹੀ ਵੇਖੋ ਜੀ। YouTube ਉੱਤੇ Subscribe ਕਰਕੇ ਨਵੀਆਂ ਵੀਡੀਓਜ਼ ਦੀ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰੋ।</p></section>
+<section class="panel"><p class="intro">ਆਪਣੀ ਪਸੰਦ ਦੀ ਸੰਥਿਆ ਵੀਡੀਓ ਚੁਣੋ ਜੀ। ਵੀਡੀਓ ਇਸੇ ਵੈੱਬਸਾਈਟ ਦੇ ਪੇਜ ਵਿੱਚ ਚੱਲੇਗੀ।</p><div class="videos"><button type="button" data-video="bRPmaF-l6g8">ਗਿਆਨੀ ਜਗਤਾਰ ਸਿੰਘ ਜਾਚਕ ਜੀ — ਅੰਗ 1–13</button><button type="button" data-video="AeNEFTk8DJk">ਸੰਥਿਆ ਵੀਡੀਓ 2</button><button type="button" data-video="mpQDgiyEzqE">ਸੰਥਿਆ ਵੀਡੀਓ 3</button><button type="button" data-video="AW5EsWx1SwQ">ਸੰਥਿਆ ਵੀਡੀਓ 4</button><button type="button" data-video="sVZK_2pRi5w">ਸੰਥਿਆ ਵੀਡੀਓ 5</button><button type="button" data-video="8LJija37q30">ਸੰਥਿਆ ਵੀਡੀਓ 6</button><button type="button" data-video="cGC9mLtsZEs">ਸੰਥਿਆ ਵੀਡੀਓ 7</button><button type="button" data-video="K-pbcIs2dok">ਸੰਥਿਆ ਵੀਡੀਓ 8</button></div><div class="status" id="status" role="status">ਵੀਡੀਓ ਦੇਖਣ ਲਈ ਉੱਪਰੋਂ ਕੋਈ ਇੱਕ ਚੁਣੋ ਜੀ।</div><div class="player" id="selectedPlayer" hidden><iframe id="frame" title="Santhiya Video Player" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></section>
+</main><footer>ੴ Live Path Santhiya Platform · Supported by New Granthi Singh Federation International</footer><script>const frame=document.getElementById("frame"),player=document.getElementById("selectedPlayer"),status=document.getElementById("status");document.querySelectorAll("[data-video]").forEach(button=>button.addEventListener("click",()=>{frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(button.dataset.video);player.hidden=false;status.textContent="ਚੁਣੀ ਗਈ ਵੀਡੀਓ ਹੇਠਾਂ ਚੱਲੇਗੀ।";document.querySelectorAll("[data-video]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));}));</script></body></html>
