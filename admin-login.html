@@ -16,6 +16,51 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}th,td{tex
 footer{background:var(--navy);color:#cbd6e2;padding:15px 22px;border:0;text-align:center;font-size:12px}
 @media(max-width:1100px){.dashboard-grid{grid-template-columns:1fr 1fr}.dashboard-grid .panel:first-child{grid-column:span 2}.dashboard-lower{grid-template-columns:1fr 1fr}}@media(max-width:900px){.admin-layout{grid-template-columns:1fr}.sidebar{position:static;min-height:auto;padding:12px}.side-brand,.side-user,.side-foot,.side-label{display:none}.side-nav{display:flex;overflow-x:auto}.side-nav button{white-space:nowrap;width:auto}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.dashboard-grid,.dashboard-lower{grid-template-columns:1fr}.dashboard-grid .panel:first-child{grid-column:auto}main{padding:12px}.hero{padding:18px}.hero h1{font-size:21px}.card{padding:16px}.stats-grid{gap:8px}.stat{padding:12px;min-height:100px}.stat b{font-size:24px}.topline{align-items:flex-start;flex-direction:column}.quick-grid{grid-template-columns:1fr}.att-row{grid-template-columns:75px 1fr 28px}}
+/* Mobile dashboard layout refinements */
+html{width:100%;overflow-x:hidden}
+body{width:100%;min-width:0;overflow-x:hidden}
+main{width:100%;max-width:1500px}
+.login-wrap{width:100%;max-width:520px}
+.admin-layout{width:100%;min-width:0}
+.content,.panel,.card,.dashboard-grid,.dashboard-lower{min-width:0;max-width:100%}
+.side-nav{flex-wrap:wrap}
+.side-nav button{flex:0 0 auto}
+.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scroll{max-width:100%;-webkit-overflow-scrolling:touch}
+input,select,textarea,button{max-width:100%}
+@media(max-width:900px){
+  main{padding:14px}
+  .admin-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sidebar{position:static;min-height:0;width:100%;padding:12px}
+  .side-brand,.side-user,.side-foot,.side-label{display:none}
+  .side-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;padding-bottom:5px;scrollbar-width:thin}
+  .side-nav button{flex:0 0 auto;white-space:nowrap;width:auto;font-size:12px;padding:10px 12px}
+  .content{width:100%}
+}
+@media(max-width:560px){
+  header{height:auto;min-height:56px;padding:10px 14px;gap:8px}
+  header a{font-size:13px}
+  main{padding:10px}
+  .hero{margin-bottom:12px;padding:16px}
+  .hero h1{font-size:20px}
+  .topline{gap:10px}
+  .top-actions{width:100%;display:flex}
+  .top-actions button{flex:1}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{min-width:0;padding:11px;min-height:92px}
+  .stat b{font-size:23px;overflow-wrap:anywhere}
+  .dashboard-grid,.dashboard-lower{grid-template-columns:minmax(0,1fr);gap:10px}
+  .dashboard-grid .panel:first-child{grid-column:auto}
+  .panel{padding:14px}
+  .quick-grid{grid-template-columns:minmax(0,1fr)}
+  .att-row{grid-template-columns:70px minmax(0,1fr) 25px;gap:6px}
+  table{min-width:580px}
+  footer{padding:14px 12px}
+}
+@media(max-width:360px){
+  .stats-grid{grid-template-columns:minmax(0,1fr)}
+  .side-nav button{font-size:11px;padding:9px}
+}
 </style></head><body><header><a href="index.html"><b>ੴ LIVE PATH SANTHIYA</b></a>　<a href="live-class.html">Live Classes</a></header><main><div class="login-wrap"><section class="hero"><h1>Admin Control Panel</h1><p>Live Path Santhiya · New Granthi Singh Federation</p><span>ਸਿਰਫ਼ ਅਧਿਕਾਰਤ Admin ਲਈ</span></section>
 <section class="card" id="loginCard"><h2>Admin Login</h2><p class="muted">ਇਹ ਪੇਜ ਸਿਰਫ਼ Admin Login ਲਈ ਹੈ। Teacher ਅਤੇ Student Login ਮੁੱਖ Live Class ਪੇਜ ਉੱਤੇ ਹਨ।</p><form id="loginForm" action="javascript:void(0)" onsubmit="return false" novalidate><div class="field"><label>Admin Email</label><input name="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input name="password" type="password" autocomplete="current-password" required></div><button id="adminLoginBtn" type="button">Admin Login ਕਰੋ</button></form><div id="loginMsg" class="status hidden"></div>
 <div style="margin-top:14px;text-align:center"><button type="button" class="secondary" id="forgotPasswordBtn">Forgot Password? / Password ਭੁੱਲ ਗਏ?</button></div>
@@ -58,7 +103,7 @@ const API="https://live-path-santhiya-api.helpline-ngsf.workers.dev";let token="
 async function api(path,method="GET",data){let r=await fetch(API+path,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},...(data?{body:JSON.stringify(data)}:{})});let j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||"Request failed");return j}
 function notice(id,s,bad=false){$(id).textContent=s;$(id).classList.remove("hidden","error");if(bad)$(id).classList.add("error")}
 function table(id,heads,rows){let t=document.createElement("table"),h=document.createElement("tr");heads.forEach(v=>{let x=document.createElement("th");x.textContent=v;h.append(x)});let hd=document.createElement("thead");hd.append(h);t.append(hd);let b=document.createElement("tbody");rows.forEach(row=>{let tr=document.createElement("tr");row.forEach(v=>{let td=document.createElement("td");if(v instanceof Node)td.append(v);else td.textContent=v??"";tr.append(td)});b.append(tr)});t.append(b);$(id).replaceChildren(t);if(!rows.length)$(id).textContent="ਹਾਲੇ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ।"}
-function showDashboard(j){token=j.token;actor=j.actor;localStorage.setItem("lps_admin_token",token);$("loginCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, "+actor.full_name+" · "+actor.role;$("sideName").textContent=actor.full_name;$("sideRole").textContent=actor.role;loadDashboard()}
+function showDashboard(j){token=j.token;actor=j.actor;localStorage.setItem("lps_admin_token",token);document.querySelector(".login-wrap").classList.add("hidden");$("loginCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, "+actor.full_name+" · "+actor.role;$("sideName").textContent=actor.full_name;$("sideRole").textContent=actor.role;loadDashboard()}
 
 async function loadIdCards(){try{let j=await api("/api/admin/id-cards");let rows=j.cards.map(x=>{let b=document.createElement("button");b.textContent="Print ID";b.onclick=()=>printIdCard(x);return [x.card_number,x.person_name,x.person_type,x.designation,x.status,b]});table("idCardList",["ID Number","ਨਾਮ","ਕਿਸਮ","ਅਹੁਦਾ","Status","ਕਾਰਵਾਈ"],rows)}catch(e){$("idCardList").textContent=e.message}}
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -82,6 +127,6 @@ $("sendResetOtp").onclick=async()=>{let email=$("resetEmail").value.trim();if(!e
 $("confirmReset").onclick=async()=>{let email=$("resetEmail").value.trim(),otp=$("resetOtp").value.trim(),password=$("newAdminPassword").value,confirm=$("confirmAdminPassword").value;if(password.length<12){notice("resetMsg","ਨਵਾਂ Password ਘੱਟੋ-ਘੱਟ 12 ਅੱਖਰਾਂ ਦਾ ਹੋਵੇ।",true);return}if(password!==confirm){notice("resetMsg","ਦੋਵੇਂ Password ਇੱਕੋ ਜਿਹੇ ਨਹੀਂ ਹਨ।",true);return}try{let j=await api("/api/admin/password-reset/confirm","POST",{email,otp,password});notice("resetMsg",j.message||"Password ਬਦਲ ਗਿਆ ਹੈ।");$("otpFields").classList.add("hidden");$("loginForm").elements.email.value=email;$("loginForm").elements.password.value=""}catch(e){notice("resetMsg",e.message,true)}};
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();adminLogin()});
 $("teacherForm").onsubmit=async e=>{e.preventDefault();try{let j=await api("/api/teachers","POST",Object.fromEntries(new FormData(e.target)));notice("teacherMsg","Teacher account ਬਣ ਗਿਆ: "+j.teacher.email);loadTeachers();loadDashboard()}catch(x){notice("teacherMsg",x.message,true)}};
-$("refresh").onclick=loadDashboard;$("logout").onclick=async()=>{try{await api("/api/logout","POST")}catch{}localStorage.removeItem("lps_admin_token");token="";actor=null;$("dashboard").classList.add("hidden");$("loginCard").classList.remove("hidden")};
+$("refresh").onclick=loadDashboard;$("logout").onclick=async()=>{try{await api("/api/logout","POST")}catch{}localStorage.removeItem("lps_admin_token");token="";actor=null;$("dashboard").classList.add("hidden");document.querySelector(".login-wrap").classList.remove("hidden");$("loginCard").classList.remove("hidden")};
 (async()=>{try{token=localStorage.getItem("lps_admin_token")||"";if(token){let j=await api("/api/me");if(!["admin","super_admin"].includes(j.actor.role))throw Error("Admin access ਨਹੀਂ");showDashboard({token,actor:j.actor})}}catch{localStorage.removeItem("lps_admin_token");token=""}})();
 </script></body></html>
