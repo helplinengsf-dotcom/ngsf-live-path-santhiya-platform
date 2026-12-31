@@ -80,6 +80,25 @@ input,select,textarea,button{max-width:100%}
   input[type=file]::file-selector-button{padding:9px 10px;font-size:13px}
   .panel form,.card form{width:100%;min-width:0}
 }
+
+/* Live Path Santhiya unified Royal Blue · Black · Gold · Maroon theme */
+:root{--navy:#06163c;--navy2:#0b2b70;--teal:#d6ad43;--blue:#16458d;--purple:#800020;--orange:#a77d24;--green:#800020;--ink:#111827;--muted:#687386;--paper:#f5f2eb;--line:#e5d7b2;--white:#fff}
+body{background:linear-gradient(180deg,#f8f5ed,#f0ecdf);color:var(--ink)}
+header,footer{background:linear-gradient(110deg,#030b20,#06163c 65%,#0b2b70);border-bottom:2px solid #d6ad43}
+.hero{background:linear-gradient(115deg,#030b20,#0b2b70 72%,#800020);border:1px solid #d6ad43}
+.hero span{color:#f8e5a4}
+button{background:linear-gradient(135deg,#f5d982,#d6ad43);color:#071b49}
+.secondary{background:linear-gradient(120deg,#06163c,#0b2b70);color:#fff}
+.sidebar{background:linear-gradient(180deg,#030b20,#06163c 65%,#0b2b70);border:1px solid #b99136}
+.side-user{background:#111827;border:1px solid #800020}
+.side-nav button.active,.side-nav button:hover,.tabs button.active{background:linear-gradient(120deg,#f5d982,#d6ad43);color:#071b49}
+.stat:before{background:#d6ad43}.stat:nth-child(2):before{background:#16458d}.stat:nth-child(3):before{background:#800020}.stat:nth-child(4):before{background:#06163c}
+.stat-icon{background:#fff5d6;color:#806018}.stat:nth-child(2) .stat-icon{background:#eaf0ff;color:#16458d}.stat:nth-child(3) .stat-icon{background:#f8e8ed;color:#800020}.stat:nth-child(4) .stat-icon{background:#edf1f8;color:#06163c}
+.progress-line span,.fill{background:#d6ad43}.fill.blue{background:#16458d}.fill.orange{background:#a77d24}.fill.purple{background:#800020}
+.tabs button{background:#f4edda;color:#06163c}.panel,.card{border-color:#e5d7b2}
+input:focus,select:focus,textarea:focus{outline:2px solid #d6ad43;border-color:#b99136}
+input[type=file]::file-selector-button{background:#f4edda;color:#06163c;border-color:#d6ad43}
+th{background:#f8f3e7;color:#06163c}
 </style></head><body><header><a href="index.html"><b>ੴ LIVE PATH SANTHIYA</b></a>　<a href="live-class.html">Live Classes</a></header><main><div class="login-wrap"><section class="hero"><h1>Admin Control Panel</h1><p>Live Path Santhiya · New Granthi Singh Federation</p><span>ਸਿਰਫ਼ ਅਧਿਕਾਰਤ Admin ਲਈ</span></section>
 <section class="card" id="loginCard"><h2>Admin Login</h2><p class="muted">ਇਹ ਪੇਜ ਸਿਰਫ਼ Admin Login ਲਈ ਹੈ। Teacher ਅਤੇ Student Login ਮੁੱਖ Live Class ਪੇਜ ਉੱਤੇ ਹਨ।</p><form id="loginForm" action="javascript:void(0)" onsubmit="return false" novalidate><div class="field"><label>Admin Email</label><input name="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input name="password" type="password" autocomplete="current-password" required></div><button id="adminLoginBtn" type="button">Admin Login ਕਰੋ</button></form><div id="loginMsg" class="status hidden"></div>
 <div style="margin-top:14px;text-align:center"><button type="button" class="secondary" id="forgotPasswordBtn">Forgot Password? / Password ਭੁੱਲ ਗਏ?</button></div>
